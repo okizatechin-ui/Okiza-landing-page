@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, use } from "react";
-import Link from "next/link";
+import { APP_REGISTER_URL } from "@/lib/config";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import {
@@ -371,9 +371,9 @@ export default function GenericUseCasesPage({ params }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    window.open("https://calendly.com/kushalpatel1803", "_blank", "noopener,noreferrer");
     if (website.trim()) {
       setSubmitted(true);
+      window.location.assign(APP_REGISTER_URL);
     }
   };
 
@@ -621,13 +621,13 @@ export default function GenericUseCasesPage({ params }) {
               7 specialized AI marketing agents executing daily SEO, content, and AI search citations for $129/mo.
             </p>
 
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_REGISTER_URL}
               className="px-8 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#e4e4e7] transition-all flex items-center gap-2 shadow-xl hover:scale-105"
             >
               <span>Start 7-Day Free Trial</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
 
             <p className="text-xs text-[#71717a] mt-4 font-mono">
               Setup takes 2 minutes · No agency lock-in · 100% human-in-the-loop

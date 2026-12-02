@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
@@ -172,12 +173,12 @@ export default function StoriesPage() {
             access to all 9 agents with a 7-day free trial.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_REGISTER_URL}
               className="w-full sm:w-auto px-8 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#e4e4e7] transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)]"
             >
               Start 7-Day Free Trial
-            </Link>
+            </a>
             <Link
               href="/growth-methodology"
               className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#18181b] border border-[#262626] text-white font-medium text-sm hover:border-[#383332] transition-all"

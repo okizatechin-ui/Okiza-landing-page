@@ -67,7 +67,7 @@ export default function DashboardMockup() {
               isLight ? "bg-zinc-900" : "bg-[#ffffff]"
             }`}
           />
-          <span>https://app.okiza.ai/{activeTab}</span>
+          <span>https://app.okiza.live/{activeTab}</span>
         </div>
         <div className="flex-1" />
       </div>

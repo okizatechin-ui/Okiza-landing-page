@@ -81,7 +81,7 @@ export default function HeroDashboard() {
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>https://app.okiza.ai/{activeTab}</span>
+            <span>https://app.okiza.live/{activeTab}</span>
           </div>
 
           {/* Live Status indicator */}

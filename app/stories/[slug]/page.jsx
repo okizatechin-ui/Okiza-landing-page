@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import { use } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
@@ -204,12 +205,12 @@ export default function StoryDetailPage({ params }) {
             Get your instant website audit and start testing autonomous marketing agents today.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_REGISTER_URL}
               className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#e4e4e7] transition-all"
             >
               Start 7-Day Free Trial
-            </Link>
+            </a>
             <Link
               href="/stories"
               className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#18181b] border border-[#262626] text-white font-medium text-sm hover:border-[#383332] transition-all"

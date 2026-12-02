@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { APP_REGISTER_URL } from "@/lib/config";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import StackFlowDiagram from "@/components/StackFlowDiagram";
@@ -294,13 +294,13 @@ export default function IntegrationsPage() {
               </div>
             </div>
 
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_REGISTER_URL}
               className="px-6 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#e4e4e7] transition-colors shrink-0 flex items-center gap-2"
             >
               Start Free Trial
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </section>
       </main>

@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import { use, useState } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
@@ -277,6 +278,7 @@ export default function AgentPage({ params }) {
     e.preventDefault();
     if (inputVal.trim()) {
       setSubmitted(true);
+      window.location.assign(APP_REGISTER_URL);
     }
   };
 
@@ -406,7 +408,7 @@ export default function AgentPage({ params }) {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
-                href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+                href={APP_REGISTER_URL}
                 className="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#e4e4e7] transition-all cursor-pointer shadow-lg"
               >
                 Start 7-Day Free Trial →

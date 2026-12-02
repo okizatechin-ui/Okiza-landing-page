@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import OkizaLogo from "./OkizaLogo";
 import { useTheme } from "@/context/ThemeContext";
+import { APP_LOGIN_URL, APP_REGISTER_URL } from "@/lib/config";
 import {
   ChevronDown,
   Menu,
@@ -880,8 +881,16 @@ export default function NavBar() {
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Desktop CTA Button */}
           <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_LOGIN_URL}
+              className={`px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                isLight ? "text-zinc-600 hover:text-zinc-950" : "text-[#a1a1aa] hover:text-[#ffffff]"
+              }`}
+            >
+              Log in
+            </a>
+            <a
+              href={APP_REGISTER_URL}
               className={`inline-flex items-center gap-1.5 text-sm font-semibold px-5 py-2 rounded-full transition-all cursor-pointer ${
                 isLight
                   ? "bg-zinc-900 text-white hover:bg-black shadow-sm"
@@ -889,7 +898,7 @@ export default function NavBar() {
               }`}
             >
               <span>Start free</span>
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Hamburger Toggle */}
@@ -1020,14 +1029,21 @@ export default function NavBar() {
             API & Webhooks
           </Link>
 
-          <div className="pt-2">
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+          <div className="pt-2 flex flex-col gap-2">
+            <a
+              href={APP_LOGIN_URL}
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full text-center py-2.5 text-sm font-semibold rounded-full border border-[#262626] text-[#ffffff] block cursor-pointer"
+            >
+              Log in
+            </a>
+            <a
+              href={APP_REGISTER_URL}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-2.5 text-sm font-semibold rounded-full bg-[#ffffff] text-[#000000] block cursor-pointer"
             >
               Start free trial →
-            </Link>
+            </a>
           </div>
         </div>
       )}

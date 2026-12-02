@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { APP_REGISTER_URL } from "@/lib/config";
 import { Check, Sparkles, ArrowRight } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -32,6 +32,7 @@ export default function PricingSection() {
       ],
       isPopular: false,
       ctaText: "Start Free with Intern Plan",
+      ctaHref: APP_REGISTER_URL,
     },
     {
       id: "manager",
@@ -54,6 +55,7 @@ export default function PricingSection() {
       ],
       isPopular: true,
       ctaText: "Start 7-Day Free Trial",
+      ctaHref: APP_REGISTER_URL,
     },
     {
       id: "cmo",
@@ -76,6 +78,8 @@ export default function PricingSection() {
       ],
       isPopular: false,
       ctaText: "Deploy Autonomous CMO",
+      ctaHref: "https://calendly.com/kushalpatel1803",
+      ctaNewTab: true,
     },
   ];
 
@@ -260,8 +264,9 @@ export default function PricingSection() {
               </div>
 
               <div className="mt-8 pt-4">
-                <Link
-                  href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+                <a
+                  href={p.ctaHref}
+                  {...(p.ctaNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`w-full py-3.5 rounded-xl font-semibold text-xs text-center flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     p.isPopular
                       ? isLight
@@ -274,7 +279,7 @@ export default function PricingSection() {
                 >
                   <span>{p.ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </a>
                 <span className={`text-[10px] text-center block mt-2 ${isLight ? "text-zinc-500" : "text-[#71717a]"}`}>
                   7-day free trial · Cancel anytime
                 </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import { useState } from "react";
 import { ArrowRight, Sparkles, CheckCircle2, Globe } from "lucide-react";
 
@@ -18,11 +19,11 @@ export default function HeroSection({ onAnalyze }) {
 
   const handleAnalyze = (e) => {
     e.preventDefault();
-    window.open("https://calendly.com/kushalpatel1803", "_blank", "noopener,noreferrer");
     if (!website.trim()) {
       alert("Please enter a valid business website or domain (e.g. acme.com)");
       return;
     }
+    window.location.assign(APP_REGISTER_URL);
 
     setAnalyzing(true);
     setAnalysisStep(0);

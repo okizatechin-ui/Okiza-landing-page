@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import { useState } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
@@ -30,6 +31,7 @@ export default function SEOAgentPage() {
     e.preventDefault();
     if (website.trim()) {
       setSubmitted(true);
+      window.location.assign(APP_REGISTER_URL);
     }
   };
 

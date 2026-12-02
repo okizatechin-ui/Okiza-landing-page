@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { APP_REGISTER_URL } from "@/lib/config";
 import {
   Globe,
   ArrowRight,
@@ -627,13 +627,13 @@ export default function AgentOnboardingSection() {
 
                   {/* Action CTA */}
                   <div className="pt-2">
-                    <Link
-                      href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+                    <a
+                      href={APP_REGISTER_URL}
                       className="w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#e4e4e7] transition-all shadow-lg cursor-pointer"
                     >
                       <span>Start 7-Day Free Trial to Apply Fixes</span>
                       <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    </a>
                     <p className="text-center text-[11px] text-[#78716c] mt-2">
                       7-day free trial · No credit card required · Instant setup
                     </p>

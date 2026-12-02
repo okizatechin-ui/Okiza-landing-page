@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Sparkles, CheckCircle2 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { APP_REGISTER_URL } from "@/lib/config";
 
 export default function CTASection() {
   const { theme } = useTheme();
@@ -12,9 +13,9 @@ export default function CTASection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    window.open("https://calendly.com/kushalpatel1803", "_blank", "noopener,noreferrer");
     if (!email) return;
     setSubscribed(true);
+    window.location.assign(APP_REGISTER_URL);
   };
 
   return (

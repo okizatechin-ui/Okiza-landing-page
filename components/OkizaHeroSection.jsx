@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_REGISTER_URL } from "@/lib/config";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -109,7 +110,7 @@ export default function OkizaHeroSection() {
               onChange={(e) => setWebsite(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  window.open("https://calendly.com/kushalpatel1803", "_blank", "noopener,noreferrer");
+                  window.location.assign(APP_REGISTER_URL);
                 }
               }}
               placeholder="yourcompany.com"
@@ -118,8 +119,8 @@ export default function OkizaHeroSection() {
                 : "text-white placeholder-[#71717a]"
                 }`}
             />
-            <Link
-              href="https://calendly.com/kushalpatel1803" target="_blank" rel="noopener noreferrer"
+            <a
+              href={APP_REGISTER_URL}
               className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all shrink-0 flex items-center gap-1.5 shadow-sm ${isLight
                 ? "bg-[#18181b] text-[#ffffff] hover:bg-black"
                 : "bg-white text-black hover:bg-[#e4e4e7]"
@@ -127,7 +128,7 @@ export default function OkizaHeroSection() {
             >
               <span>Start Free</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </a>
           </div>
         </div>
 
