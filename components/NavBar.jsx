@@ -105,72 +105,84 @@ export default function NavBar() {
       title: "B2B SaaS",
       desc: "Pipeline from SEO and content.",
       icon: Layers,
+      iconColor: "text-[#60a5fa]",
       href: "/marketing-automation/saas",
     },
     {
       title: "Startups",
       desc: "Zero to your first users.",
       icon: Rocket,
+      iconColor: "text-[#fb923c]",
       href: "/marketing-automation/startups",
     },
     {
       title: "Ecommerce",
       desc: "Creators, content and ads.",
       icon: ShoppingBag,
+      iconColor: "text-[#f472b6]",
       href: "/marketing-automation/ecommerce",
     },
     {
       title: "Digital Agencies",
       desc: "Run more accounts, one team.",
       icon: Users,
+      iconColor: "text-[#c084fc]",
       href: "/marketing-automation/agencies",
     },
     {
       title: "Professional Services",
       desc: "Turn expertise into demand.",
       icon: Briefcase,
+      iconColor: "text-[#38bdf8]",
       href: "/marketing-automation/services",
     },
     {
       title: "Small Business",
       desc: "Marketing without the headcount.",
       icon: Store,
+      iconColor: "text-[#4ade80]",
       href: "/marketing-automation/small-business",
     },
     {
       title: "Real Estate",
       desc: "Listings and demand on autopilot.",
       icon: Building2,
+      iconColor: "text-[#fbbf24]",
       href: "/marketing-automation/real-estate",
     },
     {
       title: "Financial Advisors",
       desc: "Compliant content, more referrals.",
       icon: TrendingUp,
+      iconColor: "text-[#34d399]",
       href: "/marketing-automation/financial-advisors",
     },
     {
       title: "Healthcare",
       desc: "Fill the calendar with patients.",
       icon: HeartPulse,
+      iconColor: "text-[#fb7185]",
       href: "/marketing-automation/healthcare",
     },
     {
       title: "Recruiters",
       desc: "Build a brand candidates trust.",
       icon: UserPlus,
+      iconColor: "text-[#22d3ee]",
       href: "/marketing-automation/recruiters",
     },
     {
       title: "Restaurants",
       desc: "Own local search and social.",
       icon: Utensils,
+      iconColor: "text-[#facc15]",
       href: "/marketing-automation/restaurants",
     },
     {
       title: "Law Firms",
       desc: "Rank for the cases you want.",
       icon: Scale,
+      iconColor: "text-[#a78bfa]",
       href: "/marketing-automation/law-firms",
     },
   ];
@@ -674,7 +686,7 @@ export default function NavBar() {
                             className="flex items-start gap-3 p-2 rounded-xl hover:bg-[#1a1a1c] transition-all group"
                           >
                             <div className="w-8 h-8 rounded-lg bg-[#1f1f22] border border-[#2e2e32] flex items-center justify-center shrink-0 group-hover:border-[#ffffff]/30 group-hover:bg-[#27272a] transition-all">
-                              <Icon className="w-4 h-4 text-[#ffffff] transition-transform group-hover:scale-110" />
+                              <Icon className={`w-4 h-4 ${item.iconColor} transition-transform group-hover:scale-110`} strokeWidth={1.75} />
                             </div>
                             <div className="flex flex-col">
                               <span className="text-sm font-semibold text-[#ffffff] group-hover:text-[#ffffff] transition-colors leading-tight">
