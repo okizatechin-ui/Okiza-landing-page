@@ -234,7 +234,7 @@ export default function Footer() {
         >
           {/* Copyright */}
           <div>
-            Copyright © 2026 StreamOye Pte Ltd. All rights reserved.
+            Copyright Â© 2026 StreamOye Pte Ltd. All rights reserved.
           </div>
 
           {/* Legal Links */}
@@ -242,24 +242,28 @@ export default function Footer() {
             <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Private Chat
             </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>·</span>
-            <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
+            <Link href="/privacy" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Privacy Policy
             </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>·</span>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
             <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Cookie Policy
             </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>·</span>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
             <button
               onClick={() => {}}
               className={`transition-colors cursor-pointer ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}
             >
               Cookie preferences
             </button>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>·</span>
-            <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
+            <Link href="/terms" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Terms of Service
+            </Link>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>&middot;</span>
+            <Link href="/data-deletion" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
+              Data deletion
             </Link>
           </div>
 
