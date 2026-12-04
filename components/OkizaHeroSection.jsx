@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroDashboard from "./HeroDashboard";
+import HeroDemoVideo from "./HeroDemoVideo";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function OkizaHeroSection() {
@@ -133,9 +134,12 @@ export default function OkizaHeroSection() {
         </div>
 
         {/* Helper text */}
-        <p className={`text-xs mb-16 ${isLight ? "text-[#9ca3af]" : "text-[#71717a]"}`}>
+        <p className={`text-xs mb-10 ${isLight ? "text-[#9ca3af]" : "text-[#71717a]"}`}>
           Free to start · No credit card required
         </p>
+
+        {/* Product Demo Video Preview & Modal */}
+        <HeroDemoVideo />
 
         {/* Agent showcase bar */}
         <div className="flex flex-col items-center gap-5">
