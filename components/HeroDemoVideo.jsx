@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Calendar, Play, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowRight, Calendar, Play, X } from "lucide-react";
 import { APP_REGISTER_URL, CALENDLY_URL } from "@/lib/config";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -76,114 +77,131 @@ export default function HeroDemoVideo() {
         </button>
       </div>
 
-      {/* Lightbox Video Modal */}
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="okiza-demo-modal-title"
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
-        >
+      {/* Lightbox Video Modal (portaled to body so it renders above the fixed navbar) */}
+      {open &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-4xl rounded-2xl border overflow-hidden shadow-2xl ${
-              isLight
-                ? "bg-white border-zinc-200 text-zinc-950"
-                : "bg-[#09090b] border-[#27272a] text-white"
-            }`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="okiza-demo-modal-title"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
           >
-            {/* Modal Header */}
             <div
-              className={`flex items-start justify-between gap-4 px-5 py-4 border-b ${
-                isLight ? "border-zinc-200" : "border-[#1f1f23]"
-              }`}
-            >
-              <div className="text-left">
-                <h2
-                  id="okiza-demo-modal-title"
-                  className="text-base sm:text-lg font-semibold tracking-tight"
-                >
-                  See how Okiza gets your business recommended by AI &amp; Google
-                </h2>
-                <p
-                  className={`text-xs sm:text-sm mt-0.5 ${
-                    isLight ? "text-zinc-500" : "text-[#a1a1aa]"
-                  }`}
-                >
-                  Quick 2-minute walkthrough — no signup required
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close video"
-                className={`p-2 rounded-lg transition-colors cursor-pointer shrink-0 ${
-                  isLight
-                    ? "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"
-                    : "text-[#a1a1aa] hover:text-white hover:bg-[#18181b]"
-                }`}
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Video Player */}
-            <div className="bg-black">
-              <video
-                src="/okiza-demo.mp4"
-                controls
-                autoPlay
-                playsInline
-                className="w-full aspect-video max-h-[65vh] bg-black"
-              />
-            </div>
-
-            {/* Bottom CTA Bar */}
-            <div
-              className={`flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 border-t ${
+              onClick={(e) => e.stopPropagation()}
+              className={`relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border overflow-hidden shadow-2xl ${
                 isLight
-                  ? "bg-zinc-50 border-zinc-200"
-                  : "bg-[#0c0c0f] border-[#1f1f23]"
+                  ? "bg-white border-zinc-200 text-zinc-950"
+                  : "bg-[#09090b] border-[#27272a] text-white"
               }`}
             >
-              <p
-                className={`text-xs sm:text-sm text-center sm:text-left ${
-                  isLight ? "text-zinc-600" : "text-[#a1a1aa]"
+              {/* Modal Header */}
+              <div
+                className={`flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b shrink-0 ${
+                  isLight ? "border-zinc-200" : "border-[#1f1f23]"
                 }`}
               >
-                Want to see how your website ranks in ChatGPT, Perplexity &amp; Google?
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm ${
+                <div className="flex items-center gap-3 min-w-0 text-left">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="Back to landing page"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
+                      isLight
+                        ? "border-zinc-200 text-zinc-700 hover:bg-zinc-100"
+                        : "border-[#27272a] text-[#d4d4d8] hover:bg-[#18181b] hover:text-white"
+                    }`}
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back</span>
+                  </button>
+                  <div className="min-w-0">
+                    <h2
+                      id="okiza-demo-modal-title"
+                      className="text-sm sm:text-base font-semibold tracking-tight truncate"
+                    >
+                      See how Okiza gets your business recommended by AI &amp; Google
+                    </h2>
+                    <p
+                      className={`text-xs mt-0.5 truncate ${
+                        isLight ? "text-zinc-500" : "text-[#a1a1aa]"
+                      }`}
+                    >
+                      Quick 2-minute walkthrough — no signup required
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close video"
+                  className={`p-2 rounded-lg border transition-colors cursor-pointer shrink-0 ${
                     isLight
-                      ? "bg-zinc-900 text-white hover:bg-black"
-                      : "bg-white text-black hover:bg-zinc-200"
+                      ? "border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100"
+                      : "border-[#27272a] text-[#d4d4d8] hover:text-white hover:bg-[#18181b]"
                   }`}
                 >
-                  <Calendar className="w-4 h-4" />
-                  <span>Book a Free Consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={APP_REGISTER_URL}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
-                    isLight
-                      ? "border-zinc-300 text-zinc-900 hover:bg-zinc-100"
-                      : "border-[#27272a] text-white hover:bg-[#18181b]"
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-black flex-1 min-h-0 flex items-center justify-center">
+                <video
+                  src="/okiza-demo.mp4"
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full aspect-video max-h-[60vh] bg-black"
+                />
+              </div>
+
+              {/* Bottom CTA Bar */}
+              <div
+                className={`flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-t shrink-0 ${
+                  isLight
+                    ? "bg-zinc-50 border-zinc-200"
+                    : "bg-[#0c0c0f] border-[#1f1f23]"
+                }`}
+              >
+                <p
+                  className={`text-xs sm:text-sm text-center sm:text-left ${
+                    isLight ? "text-zinc-600" : "text-[#a1a1aa]"
                   }`}
                 >
-                  <span>Start 7-Day Free Trial</span>
-                </a>
+                  Want to see how your website ranks in ChatGPT, Perplexity &amp; Google?
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm ${
+                      isLight
+                        ? "bg-zinc-900 text-white hover:bg-black"
+                        : "bg-white text-black hover:bg-zinc-200"
+                    }`}
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Book a Free Consultation</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={APP_REGISTER_URL}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
+                      isLight
+                        ? "border-zinc-300 text-zinc-900 hover:bg-zinc-100"
+                        : "border-[#27272a] text-white hover:bg-[#18181b]"
+                    }`}
+                  >
+                    <span>Start 7-Day Free Trial</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
