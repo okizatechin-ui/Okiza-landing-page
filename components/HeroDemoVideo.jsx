@@ -169,7 +169,7 @@ export default function HeroDemoVideo() {
                     isLight ? "text-zinc-600" : "text-[#a1a1aa]"
                   }`}
                 >
-                  Want to see how your website ranks in ChatGPT, Perplexity &amp; Google?
+                  Ready to see how your site ranks in AI &amp; Google?
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
                   <a
