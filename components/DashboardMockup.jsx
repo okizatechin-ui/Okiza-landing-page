@@ -3,6 +3,7 @@
 import { useState } from "react";
 import OkizaLogo from "./OkizaLogo";
 import { useTheme } from "@/context/ThemeContext";
+import { APP_REGISTER_URL } from "@/lib/config";
 import {
   LayoutDashboard,
   Building2,
@@ -442,14 +443,14 @@ export default function DashboardMockup() {
                   these terms could significantly increase qualified traffic.
                 </p>
 
-                <button
-                  onClick={() => alert("Simulating automated Opportunity Blueprint generation...")}
+                <a
+                  href={APP_REGISTER_URL}
                   className={`flex items-center gap-1 font-semibold text-[10px] hover:underline cursor-pointer ${
                     isLight ? "text-zinc-950" : "text-[#ffffff]"
                   }`}
                 >
                   Explore Opportunity →
-                </button>
+                </a>
 
                 <div className={`mt-auto border-t pt-3 ${isLight ? "border-zinc-200" : "border-[#262626]"}`}>
                   <div className="flex flex-col gap-2">

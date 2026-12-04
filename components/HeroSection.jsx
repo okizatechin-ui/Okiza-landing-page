@@ -6,6 +6,7 @@ import { ArrowRight, Sparkles, CheckCircle2, Globe } from "lucide-react";
 
 export default function HeroSection({ onAnalyze }) {
   const [website, setWebsite] = useState("");
+  const [error, setError] = useState("");
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisStep, setAnalysisStep] = useState(0);
   const [analysisResult, setAnalysisResult] = useState(null);
@@ -20,9 +21,10 @@ export default function HeroSection({ onAnalyze }) {
   const handleAnalyze = (e) => {
     e.preventDefault();
     if (!website.trim()) {
-      alert("Please enter a valid business website or domain (e.g. acme.com)");
+      setError("Please enter a valid business website or domain (e.g. acme.com)");
       return;
     }
+    setError("");
     window.location.assign(APP_REGISTER_URL);
 
     setAnalyzing(true);
@@ -121,7 +123,11 @@ export default function HeroSection({ onAnalyze }) {
             <input
               type="text"
               value={website}
-              onChange={(e) => setWebsite(e.target.value)}
+              onChange={(e) => {
+                setWebsite(e.target.value);
+                if (error) setError("");
+              }}
+              aria-invalid={!!error}
               placeholder="yourcompany.com"
               className="w-full bg-transparent text-sm text-[#ffffff] placeholder-[#71717a] focus:outline-none font-sans"
             />
@@ -144,6 +150,12 @@ export default function HeroSection({ onAnalyze }) {
             )}
           </button>
         </form>
+
+        {error && (
+          <span role="alert" className="text-xs text-red-400">
+            {error}
+          </span>
+        )}
 
         <span className="text-xs text-[#a1a1aa]">
           7-day free trial · Cancel anytime

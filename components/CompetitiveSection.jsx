@@ -2,6 +2,7 @@
 
 import { Check, Zap, ArrowRight } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { APP_REGISTER_URL } from "@/lib/config";
 
 export default function CompetitiveSection() {
   const { theme } = useTheme();
@@ -122,15 +123,15 @@ export default function CompetitiveSection() {
                 high-intent customer queries. Build targeted landing pages to capture
                 this demand.
               </p>
-              <button
-                onClick={() => alert("Launching Competitive Intelligence Explorer...")}
+              <a
+                href={APP_REGISTER_URL}
                 className={`text-xs font-semibold flex items-center gap-1 hover:underline cursor-pointer ${
                   isLight ? "text-zinc-950" : "text-[#ffffff]"
                 }`}
               >
                 <span>Explore Competitive Intelligence</span>
                 <ArrowRight className="w-3 h-3" />
-              </button>
+              </a>
             </div>
           </div>
 
