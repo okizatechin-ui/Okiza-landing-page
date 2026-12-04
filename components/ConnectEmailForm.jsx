@@ -10,6 +10,7 @@ export default function ConnectEmailForm({
   placeholder = "Enter your work email...",
   buttonLabel = "Connect With Us",
   compact = false,
+  variant = "default",
 }) {
   const { theme } = useTheme();
   const isLight = theme === "light";
@@ -44,6 +45,85 @@ export default function ConnectEmailForm({
       setLoading(false);
     }
   };
+
+  if (variant === "pill") {
+    if (submitted) {
+      return (
+        <div
+          className={`inline-flex items-center rounded-full p-0.5 shadow-sm mb-10 border ${
+            isLight
+              ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+              : "border-emerald-500/30 bg-[#1a1716] text-emerald-200"
+          }`}
+        >
+          <span
+            className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase ${
+              isLight ? "bg-emerald-600 text-white" : "bg-emerald-400 text-black"
+            }`}
+          >
+            CONNECTED
+          </span>
+          <span className="px-3 py-1 text-[13px] font-medium flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+            <span>We&apos;ll reach out to you shortly</span>
+          </span>
+        </div>
+      );
+    }
+
+    return (
+      <div className="mb-10 flex flex-col items-center">
+        <form
+          onSubmit={handleSubmit}
+          className={`inline-flex items-center rounded-full p-0.5 shadow-sm transition-colors border max-w-full ${
+            isLight
+              ? "border-zinc-200 bg-white focus-within:border-zinc-400"
+              : "border-[#383332] bg-[#1a1716] focus-within:border-[#57534e]"
+          }`}
+        >
+          <span
+            className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase shrink-0 ${
+              isLight
+                ? "bg-zinc-100 text-black border border-zinc-200"
+                : "bg-[#f5f5f4] text-[#1c1917]"
+            }`}
+          >
+            GET CONNECTED
+          </span>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (error) setError(null);
+            }}
+            placeholder={placeholder}
+            aria-label="Email address"
+            className={`bg-transparent text-[13px] font-medium px-3 py-1 w-40 sm:w-52 min-w-0 focus:outline-none ${
+              isLight ? "text-black placeholder-zinc-400" : "text-white placeholder-[#a8a29e]"
+            }`}
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className={`px-3.5 py-1 rounded-full text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-60 shrink-0 mr-0.5 ${
+              isLight
+                ? "bg-zinc-900 text-white hover:bg-black"
+                : "bg-white/10 text-white hover:bg-white/20"
+            }`}
+          >
+            {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : buttonLabel}
+          </button>
+        </form>
+        {error && (
+          <p className={`text-xs mt-1.5 ${isLight ? "text-red-600" : "text-red-400"}`}>
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   if (submitted) {
     return (

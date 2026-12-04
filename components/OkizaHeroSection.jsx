@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroDashboard from "./HeroDashboard";
 import HeroDemoVideo from "./HeroDemoVideo";
+import ConnectEmailForm from "./ConnectEmailForm";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function OkizaHeroSection() {
@@ -54,6 +55,14 @@ export default function OkizaHeroSection() {
       )}
 
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col items-center">
+        {/* Sleek Top Email Connect Pill */}
+        <ConnectEmailForm
+          variant="pill"
+          source="hero_top_pill"
+          placeholder="Enter your email"
+          buttonLabel="Connect"
+        />
+
         {/* Big Bold Headline */}
         <h1
           className={`text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold tracking-[-0.03em] leading-[1.05] mb-6 max-w-3xl ${isLight ? "text-[#000000]" : "text-white"
