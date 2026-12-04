@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Calendar, Play, X } from "lucide-react";
 import { APP_REGISTER_URL, CALENDLY_URL } from "@/lib/config";
 import { useTheme } from "@/context/ThemeContext";
+import ConnectEmailForm from "./ConnectEmailForm";
 
 /**
  * Hero video preview card that opens a full-screen lightbox modal with the
@@ -75,6 +76,19 @@ export default function HeroDemoVideo() {
             </span>
           </div>
         </button>
+
+        {/* Quick Email Connect Bar */}
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <p className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
+            Want us to reach out? Drop your email and get connected with our team:
+          </p>
+          <ConnectEmailForm
+            source="hero_video_bar"
+            placeholder="you@company.com"
+            buttonLabel="Connect With Us"
+            compact
+          />
+        </div>
       </div>
 
       {/* Lightbox Video Modal (portaled to body so it renders above the fixed navbar) */}
