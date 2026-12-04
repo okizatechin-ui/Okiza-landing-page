@@ -198,12 +198,6 @@ export default function Footer() {
               <Link href="/pricing" className={linkClass}>
                 About
               </Link>
-              <Link href="/stories" className={linkClass}>
-                Customers
-              </Link>
-              <Link href="/stories" className={linkClass}>
-                Creators
-              </Link>
               <Link href="/pricing" className={linkClass}>
                 Pricing
               </Link>

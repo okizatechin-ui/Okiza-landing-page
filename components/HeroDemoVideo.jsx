@@ -194,7 +194,7 @@ export default function HeroDemoVideo() {
                         : "border-[#27272a] text-white hover:bg-[#18181b]"
                     }`}
                   >
-                    <span>Start 7-Day Free Trial</span>
+                    <span>Get Started</span>
                   </a>
                 </div>
               </div>

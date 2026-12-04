@@ -54,31 +54,6 @@ export default function OkizaHeroSection() {
       )}
 
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col items-center">
-        {/* Top Pill Badge: NEW — OKIZA MCP | Run marketing from any chat → */}
-        <Link
-          href="/integrations"
-          className={`inline-flex items-center rounded-full p-0.5 shadow-sm mb-10 transition-colors group border ${isLight
-            ? "border-zinc-200 bg-white hover:border-zinc-300"
-            : "border-[#383332] bg-[#1a1716] hover:border-[#57534e]"
-            }`}
-        >
-          <span
-            className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase ${isLight
-              ? "bg-zinc-100 text-black border border-zinc-200"
-              : "bg-[#f5f5f4] text-[#1c1917]"
-              }`}
-          >
-            NEW — OKIZA MCP
-          </span>
-          <span
-            className={`px-3 py-1 text-[13px] font-medium flex items-center gap-1.5 ${isLight ? "text-black" : "text-[#a8a29e]"
-              }`}
-          >
-            Run marketing from any chat
-            <ArrowRight className={`w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform ${isLight ? "text-black" : ""}`} />
-          </span>
-        </Link>
-
         {/* Big Bold Headline */}
         <h1
           className={`text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold tracking-[-0.03em] leading-[1.05] mb-6 max-w-3xl ${isLight ? "text-[#000000]" : "text-white"
@@ -127,7 +102,7 @@ export default function OkizaHeroSection() {
                 : "bg-white text-black hover:bg-[#e4e4e7]"
                 }`}
             >
-              <span>Start Free</span>
+              <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -135,7 +110,7 @@ export default function OkizaHeroSection() {
 
         {/* Helper text */}
         <p className={`text-xs mb-10 ${isLight ? "text-[#9ca3af]" : "text-[#71717a]"}`}>
-          Free to start · No credit card required
+          Built for founders &amp; growth teams
         </p>
 
         {/* Product Demo Video Preview & Modal */}

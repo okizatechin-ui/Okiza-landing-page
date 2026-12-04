@@ -31,7 +31,7 @@ export default function PricingSection() {
         "Automated Apply Changes workflow",
       ],
       isPopular: false,
-      ctaText: "Start Free with Intern Plan",
+      ctaText: "Get Started with Intern Plan",
       ctaHref: APP_REGISTER_URL,
     },
     {

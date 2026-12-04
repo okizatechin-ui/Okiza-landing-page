@@ -46,7 +46,6 @@ export default function NavBar() {
   const isLight = theme === "light";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null); // "usecases" | "agents" | "integrations" | "resources"
-  const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef(null);
   const timeoutRef = useRef(null);
@@ -66,39 +65,6 @@ export default function NavBar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const customerStories = [
-    {
-      id: "foremark",
-      tag: "CUSTOMER STORY",
-      headline:
-        "How Foremark Legal turned their seed announcement into a viral X story with Okiza",
-      link: "/stories/foremark",
-      company: "Foremark Legal",
-      domain: "foremarklegal.com",
-      initials: "FL",
-    },
-    {
-      id: "novaflow",
-      tag: "CUSTOMER STORY",
-      headline:
-        "How Novaflow captured 64% AI search share against incumbent enterprise rivals",
-      link: "/stories/novaflow",
-      company: "Novaflow AI",
-      domain: "novaflow.io",
-      initials: "NF",
-    },
-    {
-      id: "artisan",
-      tag: "CUSTOMER STORY",
-      headline:
-        "How Artisan Goods scaled creator campaigns to $2.4M ARR with zero agency headcount",
-      link: "/stories/artisan",
-      company: "Artisan Goods",
-      domain: "artisangoods.co",
-      initials: "AG",
-    },
-  ];
 
   const useCasesList = [
     {
@@ -393,8 +359,6 @@ export default function NavBar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const story = customerStories[activeStoryIdx];
-
   return (
     <header
       ref={navRef}
@@ -666,15 +630,15 @@ export default function NavBar() {
             {/* Mega Dropdown Panel */}
             {activeMenu === "usecases" && (
               <div
-                className={`absolute top-full -left-48 lg:-left-36 mt-3 w-[920px] lg:w-[980px] rounded-2xl border backdrop-blur-2xl p-6 shadow-2xl animate-fadeIn z-50 text-left ${
+                className={`absolute top-full -left-32 mt-3 w-[680px] lg:w-[740px] rounded-2xl border backdrop-blur-2xl p-6 shadow-2xl animate-fadeIn z-50 text-left ${
                 isLight
                   ? "bg-white/95 border-zinc-200 text-zinc-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12)]"
                   : "bg-[#121212]/98 border-[#262626] text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)]"
               }`}
               >
                 <div className="grid grid-cols-12 gap-6">
-                  {/* Left: 3 Columns Grid of 12 Use Cases */}
-                  <div className="col-span-8 flex flex-col justify-between">
+                  {/* 3 Columns Grid of 12 Use Cases */}
+                  <div className="col-span-12 flex flex-col justify-between">
                     <div className="grid grid-cols-3 gap-x-4 gap-y-4">
                       {useCasesList.map((item, idx) => {
                         const Icon = item.icon;
@@ -711,76 +675,6 @@ export default function NavBar() {
                         <span>See more use cases</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                       </Link>
-                    </div>
-                  </div>
-
-                  {/* Right: Featured Customer Story Card */}
-                  <div className="col-span-4 flex flex-col">
-                    <div className={`h-full rounded-xl border p-6 flex flex-col justify-between shadow-lg relative overflow-hidden group ${
-                      isLight ? "bg-zinc-50 border-zinc-200 shadow-sm" : "bg-[#18181b] border-[#2a2a2d]"
-                    }`}>
-                      {/* Top Content */}
-                      <div>
-                        <span className="text-[10px] font-semibold tracking-widest text-[#71717a] uppercase block mb-3">
-                          {story.tag}
-                        </span>
-
-                        <h4 className={`text-base font-semibold leading-snug mb-3 tracking-tight ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                          {story.headline}
-                        </h4>
-
-                        <Link
-                          href={story.link || `/stories/${story.id}`}
-                          onClick={() => setActiveMenu(null)}
-                          className="inline-flex items-center gap-1 text-xs text-[#a1a1aa] hover:text-[#ffffff] transition-colors"
-                        >
-                          <span>Read full story</span>
-                          <span>→</span>
-                        </Link>
-                      </div>
-
-                      {/* Bottom Company Info & Carousel Dots */}
-                      <div className={`pt-6 mt-6 border-t flex flex-col gap-4 ${isLight ? "border-zinc-200" : "border-[#262626]/80"}`}>
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#242427] border border-[#333336] flex items-center justify-center font-bold text-xs text-[#ffffff] shrink-0">
-                            {story.initials}
-                          </div>
-                          <div className="flex flex-col">
-                            <span className={`text-sm font-semibold leading-tight ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                              {story.company}
-                            </span>
-                            <span className="text-xs text-[#71717a]">
-                              {story.domain}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Interactive Pagination Dots matching the image */}
-                        <div className="flex items-center gap-1.5 pt-1">
-                          {customerStories.map((s, dotIdx) => (
-                            <button
-                              key={s.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveStoryIdx(dotIdx);
-                              }}
-                              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                activeStoryIdx === dotIdx
-                                  ? "w-5 bg-[#ffffff]"
-                                  : "w-1.5 bg-[#3f3f46] hover:bg-[#71717a]"
-                              }`}
-                              aria-label={`Go to story ${dotIdx + 1}`}
-                            />
-                          ))}
-                          {/* filler decorative dots matching reference */}
-                          {[1, 2, 3, 4, 5].map((d) => (
-                            <span
-                              key={d}
-                              className="w-1.5 h-1.5 rounded-full bg-[#27272a] inline-block"
-                            />
-                          ))}
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -909,7 +803,7 @@ export default function NavBar() {
                   : "bg-white text-black hover:bg-zinc-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.35)]"
               }`}
             >
-              <span>Start free</span>
+              <span>Get started</span>
             </a>
           </div>
 
@@ -1054,7 +948,7 @@ export default function NavBar() {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-2.5 text-sm font-semibold rounded-full bg-[#ffffff] text-[#000000] block cursor-pointer"
             >
-              Start free trial →
+              Get started →
             </a>
           </div>
         </div>
