@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Sun, Moon } from "lucide-react";
 import OkizaLogo from "./OkizaLogo";
+import { CONTACT_EMAIL } from "@/lib/config";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function Footer() {
@@ -30,10 +31,10 @@ export default function Footer() {
       }`}
     >
       <div className="max-w-7xl mx-auto">
-        {/* Main Grid: Brand Column + 4 Link Columns */}
+        {/* Main Grid: Brand Column + 3 Link Columns */}
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12 mb-12">
-          {/* Brand Info (Col 1-4 on desktop) */}
-          <div className="col-span-2 md:col-span-4 flex flex-col gap-5">
+          {/* Brand Info (Col 1-6 on desktop) */}
+          <div className="col-span-2 md:col-span-6 flex flex-col gap-5">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group w-fit">
               <OkizaLogo size={28} variant={isLight ? "black" : "white"} />
@@ -90,40 +91,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 1: TOOLS (Col 5-6 on desktop) */}
-          <div className="col-span-1 md:col-span-2 flex flex-col">
-            <span className={headerClass}>
-              TOOLS
-            </span>
-            <div className="flex flex-col gap-2.5">
-              <Link href="/tools/ai-humanizer" className={linkClass}>
-                AI Humanizer
-              </Link>
-              <Link href="/tools/meta-description-generator" className={linkClass}>
-                Meta Description Generator
-              </Link>
-              <Link href="/tools/meta-tag-checker" className={linkClass}>
-                Meta Tag Checker
-              </Link>
-              <Link href="/tools/robots-txt-generator" className={linkClass}>
-                Robots.txt Generator
-              </Link>
-              <Link href="/tools/sitemap-generator" className={linkClass}>
-                Sitemap.xml Generator
-              </Link>
-              <Link href="/tools/utm-builder" className={linkClass}>
-                UTM Builder
-              </Link>
-              <Link href="/tools/x-video-downloader" className={linkClass}>
-                X Video Downloader
-              </Link>
-              <Link href="/tools/schema-generator" className={linkClass}>
-                Schema Markup Generator
-              </Link>
-            </div>
-          </div>
-
-          {/* Column 2: USE CASES (Col 7-8 on desktop) */}
+          {/* Column: USE CASES */}
           <div className="col-span-1 md:col-span-2 flex flex-col">
             <span className={headerClass}>
               USE CASES
@@ -165,57 +133,39 @@ export default function Footer() {
               <Link href="/marketing-automation/small-business" className={linkClass}>
                 Small Business
               </Link>
-              <Link href="/marketing-automation/saas" className={linkClass}>
-                More Use Cases
-              </Link>
             </div>
           </div>
 
-          {/* Column 3: LEARN (Col 9-10 on desktop) */}
+          {/* Column: LEARN */}
           <div className="col-span-1 md:col-span-2 flex flex-col">
             <span className={headerClass}>
               LEARN
             </span>
             <div className="flex flex-col gap-2.5">
               <Link href="/growth-methodology" className={linkClass}>
-                Blog
+                Growth Methodology
               </Link>
               <Link href="/docs" className={linkClass}>
                 Docs
               </Link>
-              <Link href="/docs" className={linkClass}>
-                LLMs.txt Generator
-              </Link>
             </div>
           </div>
 
-          {/* Column 4: COMPANY (Col 11-12 on desktop) */}
+          {/* Column: COMPANY */}
           <div className="col-span-1 md:col-span-2 flex flex-col">
             <span className={headerClass}>
               COMPANY
             </span>
             <div className="flex flex-col gap-2.5">
               <Link href="/pricing" className={linkClass}>
-                About
-              </Link>
-              <Link href="/pricing" className={linkClass}>
                 Pricing
               </Link>
-              <Link href="/pricing" className={linkClass}>
-                Agency
-              </Link>
-              <Link href="/pricing" className={linkClass}>
-                Affiliates
-              </Link>
-              <Link href="/pricing" className={linkClass}>
-                Careers
-              </Link>
               <Link href="/faq" className={linkClass}>
+                FAQ
+              </Link>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
                 Contact
-              </Link>
-              <Link href="/pricing" className={linkClass}>
-                Refund Policy
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -228,30 +178,15 @@ export default function Footer() {
         >
           {/* Copyright */}
           <div>
-            Copyright Â© 2026 StreamOye Pte Ltd. All rights reserved.
+            Copyright &copy; 2026 StreamOye Pte Ltd. All rights reserved.
           </div>
 
           {/* Legal Links */}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
-              Private Chat
-            </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
             <Link href="/privacy" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Privacy Policy
             </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
-            <Link href="/faq" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
-              Cookie Policy
-            </Link>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
-            <button
-              onClick={() => {}}
-              className={`transition-colors cursor-pointer ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}
-            >
-              Cookie preferences
-            </button>
-            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>Â·</span>
+            <span className={isLight ? "text-zinc-300" : "text-[#3f3f46]"}>&middot;</span>
             <Link href="/terms" className={`transition-colors ${isLight ? "hover:text-black" : "hover:text-[#ffffff]"}`}>
               Terms of Service
             </Link>

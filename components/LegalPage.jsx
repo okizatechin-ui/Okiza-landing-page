@@ -1,7 +1,8 @@
 import Link from "next/link";
 import OkizaLogo from "@/components/OkizaLogo";
+import { CONTACT_EMAIL } from "@/lib/config";
 
-export const privacyEmail = "kushal@okiza.live";
+export const privacyEmail = CONTACT_EMAIL;
 
 export function PrivacyContact({ subject = "Okiza privacy request" }) {
   return <a className="text-emerald-300 underline decoration-emerald-800 underline-offset-4 hover:decoration-emerald-300" href={`mailto:${privacyEmail}?subject=${encodeURIComponent(subject)}`}>{privacyEmail}</a>;
