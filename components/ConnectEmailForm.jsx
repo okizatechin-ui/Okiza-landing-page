@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { CALENDLY_URL } from "@/lib/config";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ConnectEmailForm({
   source = "landing_page",
@@ -37,6 +38,7 @@ export default function ConnectEmailForm({
       if (!res.ok) {
         throw new Error(data.error || "Please enter a valid email address.");
       }
+      trackEvent("generate_lead", { form_source: source });
       setSubmitted(true);
       setEmail("");
     } catch (err) {
