@@ -26,6 +26,7 @@ export default function OkizaHeroSection() {
 
   return (
     <section
+      id="analyze"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setMousePos({ x: -2000, y: -2000 })}

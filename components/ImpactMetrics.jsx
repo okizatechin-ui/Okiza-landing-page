@@ -136,7 +136,7 @@ export default function ImpactMetrics() {
                   >
                     {m.value}
                   </div>
-                  <h4
+                  <h3
                     className={`text-sm font-semibold tracking-tight flex items-center gap-1 ${
                       isLight ? "text-zinc-950" : "text-white"
                     }`}
@@ -147,7 +147,7 @@ export default function ImpactMetrics() {
                         isLight ? "text-zinc-900" : "text-zinc-500"
                       }`}
                     />
-                  </h4>
+                  </h3>
                 </div>
 
                 {/* Refined Description */}
