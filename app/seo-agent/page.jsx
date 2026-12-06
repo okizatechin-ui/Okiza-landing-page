@@ -2,8 +2,9 @@
 
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import DashboardMockup from "@/components/DashboardMockup";
+import PricingSection from "@/components/PricingSection";
 import CTASection from "@/components/CTASection";
-import SampleReportPreview from "@/components/SampleReportPreview";
 import { useTheme } from "@/context/ThemeContext";
 import { APP_REGISTER_URL } from "@/lib/config";
 import { ArrowRight } from "lucide-react";
@@ -20,10 +21,10 @@ export default function SeoAgentPage() {
       <main className="flex-1 max-w-6xl mx-auto w-full px-6 sm:px-10 py-16 space-y-12">
         <div className="max-w-3xl">
           <p className={`text-xs font-mono uppercase tracking-[0.18em] mb-3 ${muted}`}>
-            Specialized AI agents for audits, tracking, and analysis
+            SEO &amp; AEO Audits
           </p>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mb-5">
-            SEO and AEO audits that show the exact page and recommendation.
+            SEO and AEO reports that show the exact page and recommendation.
           </h1>
           <p className={`text-base sm:text-lg leading-relaxed mb-8 ${muted}`}>
             Okiza crawls your site to identify Search Engine Optimization (SEO) and Answer Engine Optimization
@@ -40,7 +41,8 @@ export default function SeoAgentPage() {
           </a>
         </div>
 
-        <SampleReportPreview mode="full" initialTab="seo-aeo" />
+        <DashboardMockup />
+        <PricingSection />
       </main>
 
       <CTASection />

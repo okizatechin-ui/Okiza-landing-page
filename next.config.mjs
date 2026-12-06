@@ -22,8 +22,8 @@ const nextConfig = {
       { source: "/writer-agent", destination: "/pricing", permanent: false },
       { source: "/integrations", destination: "/pricing", permanent: false },
       { source: "/integrations/:slug", destination: "/pricing", permanent: false },
-      { source: "/stories", destination: "/#sample-report", permanent: false },
-      { source: "/stories/:slug", destination: "/#sample-report", permanent: false },
+      { source: "/stories", destination: "/#showcase", permanent: false },
+      { source: "/stories/:slug", destination: "/#showcase", permanent: false },
       { source: "/marketing-automation/:slug", destination: "/use-cases/saas", permanent: false },
     ];
   },

@@ -293,10 +293,10 @@ export default function CapabilitiesSection({ onSelectCapability }) {
               onSelect={() => onSelectCapability && onSelectCapability("seo")}
             />
 
-            {/* 4. Creative Studio */}
+            {/* 4. Personalized Blogs */}
             <CapabilityCard
-              title="Creative Studio"
-              description="Create campaigns and content that actually sound like your brand, not generic AI output."
+              title="Personalized Blogs"
+              description="Deliver tailored blog drafts anchored to your SEO and AEO findings on the Manager plan."
               icon={<Palette className={`w-4 h-4 ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`} />}
               previewContent={
                 <div
@@ -316,7 +316,7 @@ export default function CapabilitiesSection({ onSelectCapability }) {
                       }`}
                     >
                       <Sparkles className={`w-3 h-3 ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`} />
-                      Campaign Generator
+                      Blog Drafts
                     </span>
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
@@ -325,7 +325,7 @@ export default function CapabilitiesSection({ onSelectCapability }) {
                           : "bg-[#ffffff] text-[#000000]"
                       }`}
                     >
-                      Ready
+                      Manager
                     </span>
                   </div>
 
@@ -342,17 +342,17 @@ export default function CapabilitiesSection({ onSelectCapability }) {
                         isLight ? "text-zinc-950" : "text-[#ffffff]"
                       }`}
                     >
-                      How we turned seed news into a viral story
+                      Buyer comparison guide for your target page
                     </span>
                     <span className={`text-[10px] block mt-0.5 truncate ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      Multi-format: X Thread • Newsletter • Blog
+                      15 personalized blogs · Evidence-linked
                     </span>
                   </div>
 
-                  {/* Projected Performance */}
+                  {/* Scope */}
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className={isLight ? "text-zinc-500" : "text-[#a1a1aa]"}>Predicted CTR</span>
-                    <span className={`font-semibold font-mono ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>4.8% (High)</span>
+                    <span className={isLight ? "text-zinc-500" : "text-[#a1a1aa]"}>Included on</span>
+                    <span className={`font-semibold font-mono ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>Manager Plan</span>
                   </div>
                 </div>
               }
@@ -360,119 +360,8 @@ export default function CapabilitiesSection({ onSelectCapability }) {
             />
           </div>
 
-          {/* Row 2: 3 columns */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* 5. Influencer Studio */}
-            <CapabilityCard
-              title="Influencer Studio"
-              description="Find the right creators to reach the right audience for your growth objectives."
-              icon={<Users className={`w-4 h-4 ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`} />}
-              previewContent={
-                <div
-                  className={`w-full h-full p-3 flex flex-col justify-between ${
-                    isLight ? "bg-zinc-50/70" : "bg-[#0e0e11]"
-                  }`}
-                >
-                  {/* Header */}
-                  <div
-                    className={`flex items-center justify-between pb-2 border-b ${
-                      isLight ? "border-zinc-200" : "border-[#262626]"
-                    }`}
-                  >
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-wider ${
-                        isLight ? "text-zinc-950" : "text-[#ffffff]"
-                      }`}
-                    >
-                      Creator Directory
-                    </span>
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full border ${
-                        isLight
-                          ? "bg-white border-zinc-200 text-zinc-700 shadow-sm font-semibold"
-                          : "bg-[#ffffff]/10 text-[#ffffff] border-transparent"
-                      }`}
-                    >
-                      12,000+ Verified
-                    </span>
-                  </div>
-
-                  {/* 2 Creator Row Previews */}
-                  <div className="flex flex-col gap-1.5 my-1">
-                    <div
-                      className={`flex items-center justify-between p-1.5 rounded border ${
-                        isLight
-                          ? "bg-white border-zinc-200 shadow-sm"
-                          : "bg-[#161619] border-[#262626]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[9px] border ${
-                            isLight
-                              ? "bg-zinc-100 border-zinc-300 text-zinc-900"
-                              : "bg-[#27272a] border-[#3f3f46] text-[#ffffff]"
-                          }`}
-                        >
-                          SK
-                        </div>
-                        <div className="flex flex-col">
-                          <span
-                            className={`text-[11px] font-medium leading-tight ${
-                              isLight ? "text-zinc-950" : "text-[#ffffff]"
-                            }`}
-                          >
-                            Sarah K.
-                          </span>
-                          <span className={`text-[9px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>SaaS & Growth</span>
-                        </div>
-                      </div>
-                      <span className={`text-[10px] font-mono font-semibold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                        98% Match
-                      </span>
-                    </div>
-
-                    <div
-                      className={`flex items-center justify-between p-1.5 rounded border ${
-                        isLight
-                          ? "bg-white border-zinc-200 shadow-sm"
-                          : "bg-[#161619] border-[#262626]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[9px] border ${
-                            isLight
-                              ? "bg-zinc-100 border-zinc-300 text-zinc-900"
-                              : "bg-[#27272a] border-[#3f3f46] text-[#ffffff]"
-                          }`}
-                        >
-                          AR
-                        </div>
-                        <div className="flex flex-col">
-                          <span
-                            className={`text-[11px] font-medium leading-tight ${
-                              isLight ? "text-zinc-950" : "text-[#ffffff]"
-                            }`}
-                          >
-                            Alex R.
-                          </span>
-                          <span className={`text-[9px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Tech Creator</span>
-                        </div>
-                      </div>
-                      <span className={`text-[10px] font-mono font-semibold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                        95% Match
-                      </span>
-                    </div>
-                  </div>
-
-                  <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                    Avg Engagement: <strong className={isLight ? "text-zinc-950" : "text-[#ffffff]"}>6.4%</strong> • Instant Outreach
-                  </span>
-                </div>
-              }
-              onSelect={() => onSelectCapability && onSelectCapability("influencers")}
-            />
+          {/* Row 2: 2 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
             {/* 6. Growth Strategy */}
             <CapabilityCard
@@ -554,10 +443,10 @@ export default function CapabilitiesSection({ onSelectCapability }) {
               onSelect={() => onSelectCapability && onSelectCapability("strategy")}
             />
 
-            {/* 7. Performance Studio */}
+            {/* 6. Audit Reports */}
             <CapabilityCard
-              title="Performance Studio"
-              description="Understand what's working, identify weak points and improve your next marketing actions."
+              title="Audit Reports"
+              description="Receive recurring SEO, AEO, and GEO scorecards with findings and recommended next steps."
               icon={<BarChart2 className={`w-4 h-4 ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`} />}
               previewContent={
                 <div
@@ -565,27 +454,26 @@ export default function CapabilitiesSection({ onSelectCapability }) {
                     isLight ? "bg-zinc-50/70" : "bg-[#0e0e11]"
                   }`}
                 >
-                  {/* Top ROI Header */}
+                  {/* Top Scorecard Header */}
                   <div
                     className={`flex items-center justify-between pb-1.5 border-b ${
                       isLight ? "border-zinc-200" : "border-[#262626]"
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className={`text-sm font-bold font-mono ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>4.2x</span>
-                      <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Avg ROI</span>
+                      <span className={`text-sm font-bold font-mono ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>74/100</span>
+                      <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Site Health</span>
                     </div>
                     <span
-                      className={`text-[10px] font-semibold flex items-center gap-0.5 ${
+                      className={`text-[10px] font-semibold ${
                         isLight ? "text-zinc-950" : "text-[#ffffff]"
                       }`}
                     >
-                      <TrendingUp className={`w-3 h-3 ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`} />
-                      +142% Traffic
+                      Weekly Report
                     </span>
                   </div>
 
-                  {/* Sleek 7-Column Histogram */}
+                  {/* Sleek Histogram */}
                   <div className="flex items-end gap-1.5 h-12 my-1 px-1">
                     <div className={`flex-1 rounded-sm ${isLight ? "bg-zinc-200" : "bg-[#262626]"}`} style={{ height: "35%" }} />
                     <div className={`flex-1 rounded-sm ${isLight ? "bg-zinc-300" : "bg-[#333333]"}`} style={{ height: "45%" }} />
@@ -598,8 +486,8 @@ export default function CapabilitiesSection({ onSelectCapability }) {
 
                   {/* Footer */}
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className={isLight ? "text-zinc-500" : "text-[#a1a1aa]"}>CAC Reduction</span>
-                    <span className={`font-mono font-bold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>-48%</span>
+                    <span className={isLight ? "text-zinc-500" : "text-[#a1a1aa]"}>Tracking Runs</span>
+                    <span className={`font-mono font-bold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>Daily</span>
                   </div>
                 </div>
               }

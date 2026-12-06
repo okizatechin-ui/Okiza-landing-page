@@ -3,7 +3,6 @@
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
-import SampleReportPreview from "@/components/SampleReportPreview";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function GrowthMethodologyPage() {
@@ -25,8 +24,8 @@ export default function GrowthMethodologyPage() {
             Evidence-first visibility across search and AI answers.
           </h1>
           <p className={`text-base sm:text-lg leading-relaxed ${muted}`}>
-            Okiza separates what we directly observe on your site and in AI answers from recommendations for
-            your team—so every finding ties back to a specific page, prompt, or competitor.
+            Okiza separates what we observe on your website and in AI answers from recommendations your team
+            can act on—so every finding ties back to a specific page, prompt, or competitor.
           </p>
         </div>
 
@@ -48,15 +47,10 @@ export default function GrowthMethodologyPage() {
           <div className={`rounded-2xl border p-6 space-y-2.5 ${card}`}>
             <h2 className="text-base font-semibold">Generative Engine Optimization (GEO)</h2>
             <p className={`text-sm leading-relaxed ${muted}`}>
-              Tracks real buyer prompts across supported AI engines, recording check dates, brand mentions,
+              Tracks buyer prompts across supported AI engines, recording check dates, brand mentions,
               competitor appearances, and linked citation sources.
             </p>
           </div>
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold tracking-tight">Inspect the methodology in practice</h2>
-          <SampleReportPreview mode="full" />
         </div>
       </main>
 

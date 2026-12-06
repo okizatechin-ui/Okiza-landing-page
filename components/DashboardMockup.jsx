@@ -6,16 +6,13 @@ import { useTheme } from "@/context/ThemeContext";
 import { APP_REGISTER_URL } from "@/lib/config";
 import {
   LayoutDashboard,
-  Building2,
+  Lightbulb,
+  Sparkles,
+  SearchCheck,
   Swords,
-  Telescope,
-  Search,
-  Palette,
-  Users,
-  Map,
-  BarChart2,
+  PenLine,
+  FileBarChart,
   Settings,
-  Zap,
 } from "lucide-react";
 
 export default function DashboardMockup() {
@@ -25,16 +22,19 @@ export default function DashboardMockup() {
 
   const navItems = [
     { id: "overview", label: "Overview", icon: LayoutDashboard },
-    { id: "business", label: "My Business", icon: Building2 },
+    { id: "opportunities", label: "Opportunities", icon: Lightbulb },
+    { id: "ai-visibility", label: "AI Visibility", icon: Sparkles },
+    { id: "seo-intelligence", label: "SEO Intelligence", icon: SearchCheck },
     { id: "competitors", label: "Competitors", icon: Swords },
-    { id: "opportunities", label: "Market Opportunities", icon: Telescope },
-    { id: "seo", label: "SEO & AI Search", icon: Search },
-    { id: "creative", label: "Creative Studio", icon: Palette },
-    { id: "influencer", label: "Influencer Discovery", icon: Users },
-    { id: "strategy", label: "Growth Strategy", icon: Map },
-    { id: "performance", label: "Performance", icon: BarChart2 },
+    { id: "blog-studio", label: "Blog Studio", icon: PenLine },
+    { id: "reports", label: "Reports", icon: FileBarChart },
     { id: "settings", label: "Settings", icon: Settings },
   ];
+
+  const cardBg = isLight ? "border-zinc-200 bg-zinc-50/70" : "border-[#1f1f23] bg-[#0e0e11]";
+  const innerCardBg = isLight ? "bg-white border-zinc-200" : "bg-[#141417] border-[#26262a]";
+  const mutedText = isLight ? "text-zinc-500" : "text-[#a1a1aa]";
+  const subtleText = isLight ? "text-zinc-500" : "text-[#71717a]";
 
   return (
     <div
@@ -44,49 +44,43 @@ export default function DashboardMockup() {
       style={{ fontSize: "12px" }}
       data-component="@components/DashboardMockup.jsx"
     >
-      {/* Top Browser Bar */}
+      {/* Top Browser Chrome */}
       <div
-        className={`flex items-center gap-1.5 px-4 py-3 border-b ${
-          isLight ? "border-zinc-200 bg-zinc-50" : "border-[#262626] bg-[#0f0f10]"
+        className={`h-9 border-b flex items-center justify-between px-4 transition-colors ${
+          isLight ? "border-zinc-200 bg-zinc-50" : "border-[#262626] bg-[#141414]"
         }`}
       >
         <div className="flex items-center gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
         </div>
-        <div className="flex-1" />
         <div
-          className={`px-4 py-1 rounded border font-mono text-[11px] flex items-center gap-1.5 ${
+          className={`flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-medium border ${
             isLight
-              ? "border-zinc-200 bg-white text-zinc-600"
-              : "border-[#262626] bg-[#18181b] text-[#a1a1aa]"
+              ? "bg-white border-zinc-200 text-zinc-500"
+              : "bg-[#000000] border-[#262626] text-[#a1a1aa]"
           }`}
         >
-          <span
-            className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-              isLight ? "bg-zinc-900" : "bg-[#ffffff]"
-            }`}
-          />
-          <span>https://app.okiza.live/{activeTab}</span>
+          <span className="text-emerald-500">🔒</span>
+          <span>app.okiza.live/dashboard</span>
         </div>
-        <div className="flex-1" />
+        <div className="w-12" />
       </div>
 
-      {/* Main Dashboard Layout */}
-      <div className="flex flex-col md:flex-row min-h-[560px]">
-        {/* Sidebar */}
+      {/* Dashboard Shell */}
+      <div className="flex flex-col md:flex-row min-h-[480px]">
+        {/* Left Sidebar */}
         <div
-          className={`flex flex-col py-4 border-b md:border-b-0 md:border-r shrink-0 w-full md:w-[190px] ${
-            isLight ? "border-zinc-200 bg-zinc-50/50" : "border-[#262626] bg-[#000000]"
+          className={`w-full md:w-44 border-b md:border-b-0 md:border-r py-3 md:py-4 flex flex-col gap-1 shrink-0 ${
+            isLight ? "border-zinc-200 bg-zinc-50/70" : "border-[#262626] bg-[#0e0e11]"
           }`}
         >
-          {/* Logo brand */}
-          <div className="px-4 mb-5">
+          <div className="px-4 pb-3 mb-1 hidden md:flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div
-                className={`w-6 h-6 rounded flex items-center justify-center p-0.5 ${
-                  isLight ? "bg-zinc-100 border border-zinc-200" : "bg-white/10"
+                className={`w-5 h-5 rounded flex items-center justify-center ${
+                  isLight ? "bg-white border border-zinc-200" : "bg-[#18181b]"
                 }`}
               >
                 <OkizaLogo size={16} variant={isLight ? "black" : "white"} />
@@ -97,7 +91,6 @@ export default function DashboardMockup() {
             </div>
           </div>
 
-          {/* Nav Items */}
           <div className="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-0.5 px-2 md:px-0">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -105,6 +98,7 @@ export default function DashboardMockup() {
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center gap-2.5 px-3 md:px-4 py-2 transition-all cursor-pointer whitespace-nowrap text-left w-full ${
                     isActive
@@ -132,362 +126,347 @@ export default function DashboardMockup() {
 
         {/* Content View */}
         <div
-          className={`flex-1 flex flex-col p-4 sm:p-5 overflow-hidden ${
-            isLight ? "bg-white text-zinc-900" : "bg-[#0c0c0e] text-white"
+          className={`flex-1 flex flex-col p-4 sm:p-6 overflow-hidden text-left ${
+            isLight ? "bg-white text-zinc-900" : "bg-[#09090b] text-white"
           }`}
         >
-          {/* Welcome greeting */}
-          <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <div>
-              <h3 className={`font-semibold mb-0.5 text-base sm:text-lg ${
-                isLight ? "text-zinc-950" : "text-[#ffffff]"
-              }`}>
-                Good morning. Here&apos;s your growth overview.
-              </h3>
-              <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                Tuesday, 14 January 2025 • Active Intelligence Engine v4.2
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium border ${
-                isLight
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-[#ffffff]/10 text-[#ffffff] border-[#ffffff]/20"
-              }`}>
-                <span className={`w-1.5 h-1.5 rounded-full animate-ping ${
-                  isLight ? "bg-emerald-500" : "bg-[#ffffff]"
-                }`} />
-                Live Sync Active
-              </span>
-            </div>
-          </div>
-
-          {/* 4 Metric Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-            <div
-              className={`flex flex-col gap-1 p-3 rounded-lg border transition-colors ${
-                isLight
-                  ? "border-zinc-200 bg-zinc-50/80 hover:border-zinc-300"
-                  : "border-[#262626] bg-[#141416] hover:border-[#ffffff]/30"
-              }`}
-            >
-              <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Brand Score</span>
-              <span className={`font-semibold text-xl ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                74/100
-              </span>
-              <span className={`text-xs flex items-center gap-1 font-medium ${
-                isLight ? "text-emerald-600" : "text-[#ffffff]"
-              }`}>
-                <span>↑</span>
-                <span>3pts this week</span>
-              </span>
-            </div>
-
-            <div
-              className={`flex flex-col gap-1 p-3 rounded-lg border transition-colors ${
-                isLight
-                  ? "border-zinc-200 bg-zinc-50/80 hover:border-zinc-300"
-                  : "border-[#262626] bg-[#141416] hover:border-[#ffffff]/30"
-              }`}
-            >
-              <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Search Visibility</span>
-              <span className={`font-semibold text-xl ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                38%
-              </span>
-              <span className={`text-xs flex items-center gap-1 ${
-                isLight ? "text-zinc-500" : "text-[#71717a]"
-              }`}>
-                <span>↓</span>
-                <span>2% vs last month</span>
-              </span>
-            </div>
-
-            <div
-              className={`flex flex-col gap-1 p-3 rounded-lg border transition-colors ${
-                isLight
-                  ? "border-zinc-200 bg-zinc-50/80 hover:border-zinc-300"
-                  : "border-[#262626] bg-[#141416] hover:border-[#ffffff]/30"
-              }`}
-            >
-              <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>AI Visibility</span>
-              <span className={`font-semibold text-xl ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                61%
-              </span>
-              <span className={`text-xs flex items-center gap-1 font-medium ${
-                isLight ? "text-emerald-600" : "text-[#ffffff]"
-              }`}>
-                <span>↑</span>
-                <span>8% vs last month</span>
-              </span>
-            </div>
-
-            <div
-              className={`flex flex-col gap-1 p-3 rounded-lg border transition-colors ${
-                isLight
-                  ? "border-zinc-200 bg-zinc-50/80 hover:border-zinc-300"
-                  : "border-[#262626] bg-[#141416] hover:border-[#ffffff]/30"
-              }`}
-            >
-              <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>Competitors Tracked</span>
-              <span className={`font-semibold text-xl ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                12
-              </span>
-              <span className={`text-xs flex items-center gap-1 font-medium ${
-                isLight ? "text-emerald-600" : "text-[#ffffff]"
-              }`}>
-                <span>↑</span>
-                <span>2 new detected</span>
-              </span>
-            </div>
-          </div>
-
-          {/* 2-Column Main Workspace */}
-          <div className="flex flex-col lg:flex-row gap-3 flex-1 overflow-hidden">
-            {/* Left Column */}
-            <div className="flex-1 flex flex-col gap-3">
-              {/* Competitor Search Visibility Bar Chart */}
-              <div
-                className={`rounded-lg border p-3 ${
-                  isLight ? "border-zinc-200 bg-zinc-50/60" : "border-[#262626] bg-[#141416]"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className={`text-xs font-semibold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                    Competitor Search Visibility
-                  </span>
-                  <span className={`text-xs ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>vs. You</span>
-                </div>
-
-                <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className={`font-semibold w-20 shrink-0 text-[11px] ${
-                      isLight ? "text-zinc-950" : "text-[#ffffff]"
-                    }`}>
-                      You (Okiza)
-                    </span>
-                    <div
-                      className={`flex-1 rounded-sm overflow-hidden ${isLight ? "bg-zinc-200" : "bg-[#262626]"}`}
-                      style={{ height: 7 }}
-                    >
-                      <div
-                        className={`h-full rounded-sm ${isLight ? "bg-zinc-950" : "bg-[#ffffff] shadow-[0_0_8px_rgba(255,255,255,0.4)]"}`}
-                        style={{ width: "38%" }}
-                      />
-                    </div>
-                    <span className={`font-semibold w-8 text-right shrink-0 text-[11px] ${
-                      isLight ? "text-zinc-950" : "text-[#ffffff]"
-                    }`}>
-                      38%
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className={`w-20 shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      Rival Co
-                    </span>
-                    <div
-                      className={`flex-1 rounded-sm overflow-hidden ${isLight ? "bg-zinc-200" : "bg-[#262626]"}`}
-                      style={{ height: 6 }}
-                    >
-                      <div
-                        className={`h-full rounded-sm ${isLight ? "bg-zinc-400" : "bg-[#52525b]"}`}
-                        style={{ width: "72%" }}
-                      />
-                    </div>
-                    <span className={`w-8 text-right shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      72%
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className={`w-20 shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      GrowthBase
-                    </span>
-                    <div
-                      className={`flex-1 rounded-sm overflow-hidden ${isLight ? "bg-zinc-200" : "bg-[#262626]"}`}
-                      style={{ height: 6 }}
-                    >
-                      <div
-                        className={`h-full rounded-sm ${isLight ? "bg-zinc-400" : "bg-[#52525b]"}`}
-                        style={{ width: "65%" }}
-                      />
-                    </div>
-                    <span className={`w-8 text-right shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      65%
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className={`w-20 shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      MarketIQ
-                    </span>
-                    <div
-                      className={`flex-1 rounded-sm overflow-hidden ${isLight ? "bg-zinc-200" : "bg-[#262626]"}`}
-                      style={{ height: 6 }}
-                    >
-                      <div
-                        className={`h-full rounded-sm ${isLight ? "bg-zinc-400" : "bg-[#52525b]"}`}
-                        style={{ width: "51%" }}
-                      />
-                    </div>
-                    <span className={`w-8 text-right shrink-0 text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                      51%
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Recommended Actions */}
-              <div
-                className={`rounded-lg border p-3 flex-1 ${
-                  isLight ? "border-zinc-200 bg-zinc-50/60" : "border-[#262626] bg-[#141416]"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-xs font-semibold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                    Recommended Actions
-                  </span>
-                  <span className={`text-[10px] font-bold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>High Impact</span>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <div className={`flex items-start gap-2 p-1.5 rounded transition-colors ${
-                    isLight ? "hover:bg-zinc-100" : "hover:bg-[#262626]/40"
-                  }`}>
-                    <div
-                      className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 ${
-                        isLight ? "bg-zinc-200 text-zinc-900" : "bg-white/10 text-white"
-                      }`}
-                    >
-                      <span className="font-semibold text-[9px]">1</span>
-                    </div>
-                    <div className="flex-1">
-                      <span className={`block text-[11px] font-medium leading-tight ${
-                        isLight ? "text-zinc-900" : "text-[#ffffff]"
-                      }`}>
-                        Build 3 targeted landing pages for high-intent keywords
-                      </span>
-                      <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                        Projected traffic impact: +32% in 45 days
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={`flex items-start gap-2 p-1.5 rounded transition-colors ${
-                    isLight ? "hover:bg-zinc-100" : "hover:bg-[#262626]/40"
-                  }`}>
-                    <div
-                      className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 ${
-                        isLight ? "bg-zinc-200 text-zinc-900" : "bg-white/10 text-white"
-                      }`}
-                    >
-                      <span className="font-semibold text-[9px]">2</span>
-                    </div>
-                    <div className="flex-1">
-                      <span className={`block text-[11px] font-medium leading-tight ${
-                        isLight ? "text-zinc-900" : "text-[#ffffff]"
-                      }`}>
-                        Update your brand positioning on key directory listings
-                      </span>
-                      <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                        Fix 7 outdated citations across Gartner & G2
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={`flex items-start gap-2 p-1.5 rounded transition-colors ${
-                    isLight ? "hover:bg-zinc-100" : "hover:bg-[#262626]/40"
-                  }`}>
-                    <div
-                      className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 ${
-                        isLight ? "bg-zinc-200 text-zinc-900" : "bg-white/10 text-white"
-                      }`}
-                    >
-                      <span className="font-semibold text-[9px]">3</span>
-                    </div>
-                    <div className="flex-1">
-                      <span className={`block text-[11px] font-medium leading-tight ${
-                        isLight ? "text-zinc-900" : "text-[#ffffff]"
-                      }`}>
-                        Launch a retargeting campaign for pricing page visitors
-                      </span>
-                      <span className={`text-[10px] ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-                        Re-engage 1,420 high-intent drop-offs
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column */}
-            <div className="w-full lg:w-[230px] flex flex-col gap-3">
-              <div
-                className={`rounded-lg border p-3 flex-1 flex flex-col gap-3 ${
-                  isLight
-                    ? "border-zinc-200 bg-zinc-50/80"
-                    : "border-white/15 bg-white/[0.03]"
-                }`}
-              >
-                <div className="flex items-center gap-1.5">
-                  <div className="w-5 h-5 rounded-full bg-zinc-950 dark:bg-white flex items-center justify-center shrink-0">
-                    <Zap className="w-2.5 h-2.5 text-white dark:text-black fill-current" />
-                  </div>
-                  <span className={`text-xs font-semibold ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`}>
-                    Your next growth move
-                  </span>
-                </div>
-
-                <p className={`leading-relaxed text-[10px] ${isLight ? "text-zinc-600" : "text-[#a1a1aa]"}`}>
-                  Three of your closest competitors are ranking for high-intent local
-                  searches that your business currently misses. Capturing just one of
-                  these terms could significantly increase qualified traffic.
+          {activeTab === "overview" && (
+            <>
+              <div className="mb-5">
+                <h3 className={`font-semibold text-base sm:text-lg mb-0.5 ${isLight ? "text-zinc-950" : "text-white"}`}>
+                  Growth overview
+                </h3>
+                <p className={`text-xs ${mutedText}`}>
+                  Track how customers find you and review work proposed by your agents.
                 </p>
+              </div>
 
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                {[
+                  { label: "SITE HEALTH (SEO)", value: "74 / 100", sub: "SEO audit of Dec 5, 2026" },
+                  { label: "ANSWER READINESS (AEO)", value: "—", sub: "10 sampled pages" },
+                  { label: "AI MENTION RATE (GEO)", value: "—", sub: "No GEO run yet" },
+                  { label: "AI CITATION RATE (GEO)", value: "—", sub: "Answers that link to your site" },
+                ].map((card) => (
+                  <div key={card.label} className={`flex flex-col justify-between p-3.5 rounded-xl border ${cardBg}`}>
+                    <span className={`text-[10px] font-mono uppercase tracking-wider ${subtleText}`}>{card.label}</span>
+                    <span className={`font-bold text-xl my-2 ${isLight ? "text-zinc-950" : "text-white"}`}>{card.value}</span>
+                    <span className={`text-[11px] ${subtleText}`}>{card.sub}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 flex-1">
+                {/* SEO Card */}
+                <div className={`rounded-xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <div>
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-500 block">SEO</span>
+                        <h4 className="text-sm font-semibold">Technical &amp; On-Page</h4>
+                      </div>
+                      <span className="text-sm font-bold font-mono">74 / 100</span>
+                    </div>
+
+                    <div className="space-y-2.5 mb-4">
+                      {[
+                        { name: "Technical", pct: 79 },
+                        { name: "OnPage", pct: 88 },
+                        { name: "Aeo", pct: 38 },
+                      ].map((bar) => (
+                        <div key={bar.name}>
+                          <div className="flex justify-between text-[11px] mb-1">
+                            <span className={mutedText}>{bar.name}</span>
+                            <span className="font-mono font-medium">{bar.pct}%</span>
+                          </div>
+                          <div className={`w-full h-1.5 rounded-full overflow-hidden ${isLight ? "bg-zinc-200" : "bg-[#1f1f23]"}`}>
+                            <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${bar.pct}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <span className={`text-[10px] font-mono uppercase tracking-wider block mb-2 ${subtleText}`}>
+                      TOP SEO FINDINGS
+                    </span>
+                    <div className="space-y-1.5">
+                      {[
+                        "Heading structure needs review",
+                        "Supported structured data absent",
+                        "Canonical signals need review",
+                      ].map((finding) => (
+                        <div key={finding} className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-[11px] ${innerCardBg}`}>
+                          <span className="truncate">{finding}</span>
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 shrink-0">
+                            MEDIUM
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("seo-intelligence")}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold mt-4 hover:underline cursor-pointer text-left"
+                  >
+                    Open SEO Intelligence →
+                  </button>
+                </div>
+
+                {/* AEO Card */}
+                <div className={`rounded-xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <div>
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 block">AEO</span>
+                        <h4 className="text-sm font-semibold">Answer Engine Readiness</h4>
+                      </div>
+                      <span className="text-sm font-bold font-mono">—</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-1.5 mb-4">
+                      {[
+                        { name: "Answerability", val: "—" },
+                        { name: "Structure", val: "58" },
+                        { name: "Entity", val: "—" },
+                        { name: "Trust", val: "—" },
+                        { name: "Schema", val: "—" },
+                        { name: "Access", val: "100" },
+                      ].map((tile) => (
+                        <div key={tile.name} className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-[11px] ${innerCardBg}`}>
+                          <span className={mutedText}>{tile.name}</span>
+                          <span className="font-mono font-semibold">{tile.val}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <span className={`text-[10px] font-mono uppercase tracking-wider block mb-2 ${subtleText}`}>
+                      TOP AEO FINDINGS
+                    </span>
+                    <div className="space-y-1.5">
+                      {[
+                        "Long main content includes a table, list or described...",
+                        "Heading levels follow a local hierarchy",
+                        "Prose avoids runs of short fragments",
+                      ].map((finding) => (
+                        <div key={finding} className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-[11px] ${innerCardBg}`}>
+                          <span className="truncate">{finding}</span>
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 shrink-0">
+                            LOW
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("ai-visibility")}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold mt-4 hover:underline cursor-pointer text-left"
+                  >
+                    Open AEO Audits →
+                  </button>
+                </div>
+
+                {/* GEO Card */}
+                <div className={`rounded-xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <div>
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 block">GEO</span>
+                        <h4 className="text-sm font-semibold">AI Engine Visibility</h4>
+                      </div>
+                      <span className={`text-[11px] font-mono ${subtleText}`}>Avg pos: —</span>
+                    </div>
+
+                    <p className={`text-xs leading-relaxed ${mutedText}`}>
+                      Run a GEO visibility check to measure ChatGPT &amp; Perplexity mentions.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("ai-visibility")}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold mt-4 hover:underline cursor-pointer text-left"
+                  >
+                    Open GEO Visibility →
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {activeTab === "opportunities" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">Growth opportunities</h3>
+                <p className={`text-xs ${mutedText}`}>Prioritized SEO and AEO recommendations from your latest crawl.</p>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { title: "Add self-referencing canonical tags on product pages", severity: "MEDIUM", page: "/pricing · /seo-agent" },
+                  { title: "Fix H2 to H4 heading jump on target landing pages", severity: "MEDIUM", page: "/use-cases/saas" },
+                  { title: "Add structured FAQ and Organization schema markup", severity: "LOW", page: "/" },
+                ].map((op) => (
+                  <div key={op.title} className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${innerCardBg}`}>
+                    <div>
+                      <p className="text-sm font-semibold">{op.title}</p>
+                      <p className={`text-xs font-mono mt-0.5 ${subtleText}`}>{op.page}</p>
+                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 self-start sm:self-center">
+                      {op.severity}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "ai-visibility" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">AI Visibility &amp; Prompt Tracking</h3>
+                <p className={`text-xs ${mutedText}`}>Monitor buyer questions, brand mentions, and linked citations.</p>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { q: "Which SEO and AI visibility tools track brand citations?", engine: "Perplexity", mention: "Tracked", source: "Independent guide cited" },
+                  { q: "Best answer engine optimization software for B2B teams", engine: "ChatGPT", mention: "Competitor named", source: "No source cited" },
+                  { q: "How to audit website readiness for AI answers", engine: "Gemini", mention: "Tracked", source: "Product page cited" },
+                ].map((row) => (
+                  <div key={row.q} className={`rounded-xl border p-3.5 space-y-1.5 ${innerCardBg}`}>
+                    <div className="flex items-center justify-between text-[11px] font-mono">
+                      <span className={mutedText}>{row.engine}</span>
+                      <span className="text-emerald-400">{row.mention}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold">&ldquo;{row.q}&rdquo;</p>
+                    <p className={`text-[11px] ${subtleText}`}>Citation: {row.source}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "seo-intelligence" && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold text-base sm:text-lg">SEO Intelligence</h3>
+                  <p className={`text-xs ${mutedText}`}>Site health breakdown across crawled pages.</p>
+                </div>
+                <span className="text-lg font-bold font-mono">74 / 100</span>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { label: "Technical", val: "79%" },
+                  { label: "OnPage", val: "88%" },
+                  { label: "AEO Signals", val: "38%" },
+                ].map((s) => (
+                  <div key={s.label} className={`rounded-xl border p-3 ${cardBg}`}>
+                    <span className={`text-[10px] font-mono uppercase ${subtleText}`}>{s.label}</span>
+                    <p className="text-xl font-bold font-mono mt-1">{s.val}</p>
+                  </div>
+                ))}
+              </div>
+              <div className={`rounded-xl border p-4 space-y-2 ${innerCardBg}`}>
+                <p className="text-xs font-semibold">Recommended next steps</p>
+                <p className={`text-xs ${mutedText}`}>1. Review canonical signals on crawled landing routes.</p>
+                <p className={`text-xs ${mutedText}`}>2. Resolve skipped heading levels (H2 → H4) for clearer extraction.</p>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "competitors" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">Competitor Analysis</h3>
+                <p className={`text-xs ${mutedText}`}>Compare site health and AI prompt appearances against tracked rivals.</p>
+              </div>
+              <div className="space-y-2">
+                {[
+                  { name: "Your Site", seo: "74 / 100", status: "Active audit" },
+                  { name: "Competitor A", seo: "81 / 100", status: "Named in 3 prompts" },
+                  { name: "Competitor B", seo: "69 / 100", status: "Named in 2 prompts" },
+                ].map((c) => (
+                  <div key={c.name} className={`rounded-xl border p-3.5 flex items-center justify-between ${innerCardBg}`}>
+                    <div>
+                      <p className="text-sm font-semibold">{c.name}</p>
+                      <p className={`text-xs ${subtleText}`}>{c.status}</p>
+                    </div>
+                    <span className="text-sm font-mono font-semibold">{c.seo}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "blog-studio" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">Personalized Blog Generation</h3>
+                <p className={`text-xs ${mutedText}`}>15 personalized blogs included on the Manager plan, linked to audit findings.</p>
+              </div>
+              <div className={`rounded-xl border p-4 space-y-2 ${innerCardBg}`}>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">
+                  Manager Plan Deliverable
+                </span>
+                <p className="text-sm font-semibold pt-1">Drafts anchored to your tracked prompts and SEO gaps</p>
+                <p className={`text-xs leading-relaxed ${mutedText}`}>
+                  Each personalized blog is prepared with your dedicated manager around the buyer questions and
+                  competitor gaps surfaced in your workspace.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "reports" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">Audit Reports</h3>
+                <p className={`text-xs ${mutedText}`}>Delivered once per week on Intern and twice per week on Manager.</p>
+              </div>
+              <div className="space-y-2">
+                {[
+                  { title: "Weekly SEO, AEO & GEO Audit Report", date: "Dec 5, 2026", score: "74 / 100" },
+                  { title: "Prioritized Technical & Content Findings", date: "Nov 28, 2026", score: "71 / 100" },
+                ].map((rep) => (
+                  <div key={rep.title} className={`rounded-xl border p-3.5 flex items-center justify-between ${innerCardBg}`}>
+                    <div>
+                      <p className="text-sm font-semibold">{rep.title}</p>
+                      <p className={`text-xs ${subtleText}`}>{rep.date}</p>
+                    </div>
+                    <span className="text-xs font-mono font-semibold">{rep.score}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "settings" && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-semibold text-base sm:text-lg">Workspace Settings</h3>
+                <p className={`text-xs ${mutedText}`}>Manage your tracked domain, prompts, and plan.</p>
+              </div>
+              <div className={`rounded-xl border p-4 space-y-3 ${innerCardBg}`}>
+                <div className="flex items-center justify-between text-xs">
+                  <span className={mutedText}>Tracked domain</span>
+                  <span className="font-mono font-semibold">yourcompany.com</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className={mutedText}>Tracking cadence</span>
+                  <span className="font-mono font-semibold">Daily runs</span>
+                </div>
                 <a
                   href={APP_REGISTER_URL}
-                  className={`flex items-center gap-1 font-semibold text-[10px] hover:underline cursor-pointer ${
-                    isLight ? "text-zinc-950" : "text-[#ffffff]"
-                  }`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4 pt-1"
                 >
-                  Explore Opportunity →
+                  Create your workspace →
                 </a>
-
-                <div className={`mt-auto border-t pt-3 ${isLight ? "border-zinc-200" : "border-[#262626]"}`}>
-                  <div className="flex flex-col gap-2">
-                    <div
-                      className={`flex items-start gap-2 p-2.5 rounded-lg border ${
-                        isLight
-                          ? "border-zinc-200 bg-white shadow-xs"
-                          : "border-white/10 bg-white/[0.04]"
-                      }`}
-                    >
-                      <div className="w-4 h-4 rounded-full bg-zinc-950 dark:bg-white mt-0.5 shrink-0 flex items-center justify-center">
-                        <Zap className="w-2 h-2 text-white dark:text-black fill-current" />
-                      </div>
-                      <span className={`text-[11px] leading-tight ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`}>
-                        2 new competitor campaigns detected
-                      </span>
-                    </div>
-
-                    <div
-                      className={`flex items-start gap-2 p-2.5 rounded-lg border ${
-                        isLight
-                          ? "border-zinc-200 bg-white shadow-xs"
-                          : "border-white/10 bg-white/[0.04]"
-                      }`}
-                    >
-                      <div className="w-4 h-4 rounded-full bg-zinc-950 dark:bg-white mt-0.5 shrink-0 flex items-center justify-center">
-                        <Zap className="w-2 h-2 text-white dark:text-black fill-current" />
-                      </div>
-                      <span className={`text-[11px] leading-tight ${isLight ? "text-zinc-900" : "text-[#ffffff]"}`}>
-                        AI search share up 8% this month
-                      </span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

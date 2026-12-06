@@ -16,23 +16,9 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Okiza — SEO & AEO Audits, AI Prompt Tracking, and Competitor Analysis",
+  title: "Okiza — the AI platform that helps you get cited in AI answers.",
   description:
-    "See what your SEO and AEO reports uncover. Track the questions buyers ask AI, see which sources get cited, and compare your visibility with competitors.",
-  openGraph: {
-    title: "Okiza — When buyers search, does your brand show up?",
-    description:
-      "Inspect SEO and AEO findings, track AI prompts and brand citations, and compare visibility with competitors.",
-    url: SITE_URL,
-    siteName: "Okiza",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Okiza — SEO & AEO Audits, AI Prompt Tracking, and Competitor Analysis",
-    description:
-      "See what your SEO and AEO reports uncover, track buyer questions in AI, and compare competitor visibility.",
-  },
+    "Track the questions buyers ask AI, see which brands and sources appear in the answers, and review your website's SEO and AEO findings.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

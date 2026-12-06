@@ -2,8 +2,9 @@
 
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import WhyOkizaSection from "@/components/WhyOkizaSection";
+import PricingSection from "@/components/PricingSection";
 import CTASection from "@/components/CTASection";
-import SampleReportPreview from "@/components/SampleReportPreview";
 import { useTheme } from "@/context/ThemeContext";
 import { APP_REGISTER_URL } from "@/lib/config";
 import { ArrowRight } from "lucide-react";
@@ -40,7 +41,8 @@ export default function GeoAgentPage() {
           </a>
         </div>
 
-        <SampleReportPreview mode="full" initialTab="prompts" />
+        <WhyOkizaSection />
+        <PricingSection />
       </main>
 
       <CTASection />
