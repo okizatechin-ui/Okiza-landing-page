@@ -12,6 +12,8 @@ export default function PricingPage() {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
+  const comparisonPlans = MARKETING_PLANS.filter((p) => !p.comingSoon);
+
   const comparisonRows = [
     { feature: "Prompts & target pages", intern: "10", manager: "20" },
     { feature: "Keywords tracked", intern: "200", manager: "500" },
@@ -51,9 +53,9 @@ export default function PricingPage() {
                 <thead>
                   <tr className={`border-b ${isLight ? "border-zinc-200 text-zinc-500" : "border-[#1f1f23] text-[#a1a1aa]"}`}>
                     <th className="py-3.5 px-6 font-medium">Deliverable</th>
-                    {MARKETING_PLANS.map((plan) => (
+                    {comparisonPlans.map((plan) => (
                       <th key={plan.id} className="py-3.5 px-6 font-semibold">
-                        {plan.name}
+                        {plan.name} ({plan.priceLabel}/mo)
                       </th>
                     ))}
                   </tr>
