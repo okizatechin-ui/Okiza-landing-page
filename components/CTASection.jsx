@@ -1,8 +1,7 @@
 "use client";
 
-import { ArrowRight, Calendar } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
-import { APP_REGISTER_URL, CALENDLY_URL } from "@/lib/config";
 import ConnectEmailForm from "./ConnectEmailForm";
 
 export default function CTASection() {
@@ -10,68 +9,65 @@ export default function CTASection() {
   const isLight = theme === "light";
 
   return (
-    <section className="w-full px-6 sm:px-10 pt-8 pb-16 bg-transparent">
+    <section className="w-full px-6 sm:px-12 md:px-20 pt-8 sm:pt-12 pb-0 bg-transparent relative overflow-hidden">
+      {/* Background radial gradient glow (dark mode only) */}
+      {!isLight && (
+        <div
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full opacity-10 pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse, rgba(255, 255, 255, 0.3) 0%, transparent 70%)",
+          }}
+        />
+      )}
+
       <div
-        className={`max-w-4xl mx-auto rounded-2xl border px-6 py-10 sm:px-12 sm:py-12 text-center ${
+        className={`max-w-4xl mx-auto rounded-2xl border px-6 pt-8 pb-6 sm:px-12 sm:pt-10 sm:pb-8 text-center relative z-10 transition-all ${
           isLight
-            ? "border-zinc-200 bg-zinc-50 shadow-sm"
-            : "border-[#27272a] bg-[#09090b]"
+            ? "border-zinc-200 bg-zinc-50 shadow-lg"
+            : "border-[#262626] bg-gradient-to-b from-[#111111] to-[#070707] shadow-2xl"
         }`}
       >
-        <p
-          className={`text-xs font-mono uppercase tracking-[0.18em] mb-3 ${
-            isLight ? "text-zinc-500" : "text-[#a1a1aa]"
+        <div
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-6 border ${
+            isLight
+              ? "bg-zinc-100 text-zinc-900 border-zinc-200"
+              : "bg-[#ffffff]/10 text-[#ffffff] border-[#ffffff]/20"
           }`}
         >
-          Ready to inspect your own site?
-        </p>
-
-        <h2
-          className={`text-3xl sm:text-4xl font-bold tracking-tight mb-4 leading-tight ${
-            isLight ? "text-zinc-950" : "text-white"
-          }`}
-        >
-          See where your brand appears—and what to fix first.
-        </h2>
-
-        <p className={`text-base max-w-xl mx-auto mb-8 leading-relaxed ${isLight ? "text-zinc-600" : "text-[#a1a1aa]"}`}>
-          Create your workspace to start tracking prompts and site checks, or book a walkthrough with our team.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
-          <a
-            href={APP_REGISTER_URL}
-            className={`inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-colors ${
-              isLight ? "bg-zinc-950 text-white hover:bg-black" : "bg-white text-black hover:bg-zinc-200"
-            }`}
-          >
-            <span>Get started</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border transition-colors ${
-              isLight
-                ? "border-zinc-300 text-zinc-900 hover:bg-zinc-100"
-                : "border-[#3f3f46] text-white hover:bg-[#18181b]"
-            }`}
-          >
-            <Calendar className="w-4 h-4" />
-            <span>Book a walkthrough</span>
-          </a>
+          <Sparkles className={`w-3.5 h-3.5 ${isLight ? "text-zinc-950" : "text-[#ffffff]"}`} />
+          <span>Get Connected with Okiza</span>
         </div>
 
-        <div className={`pt-6 border-t ${isLight ? "border-zinc-200" : "border-[#1f1f23]"}`}>
-          <p className={`text-xs mb-3 ${isLight ? "text-zinc-500" : "text-[#a1a1aa]"}`}>
-            Prefer to connect by email? Leave your work email and we&apos;ll reach out.
-          </p>
-          <ConnectEmailForm
-            source="cta_section"
-            placeholder="Enter your work email..."
-            buttonLabel="Connect With Us"
-          />
+        <h2
+          className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight ${
+            isLight ? "text-zinc-950" : "text-[#ffffff]"
+          }`}
+        >
+          Ready to turn intelligence into your unfair advantage?
+        </h2>
+
+        <p
+          className={`text-base max-w-xl mx-auto mb-8 leading-relaxed ${
+            isLight ? "text-zinc-600" : "text-[#a1a1aa]"
+          }`}
+        >
+          Enter your email and our team will connect with you for a personalised AI &amp; Google visibility walkthrough.
+        </p>
+
+        <ConnectEmailForm
+          source="cta_section"
+          placeholder="Enter your work email..."
+          buttonLabel="Connect With Us"
+        />
+
+        <div
+          className={`flex flex-wrap items-center justify-center gap-6 mt-6 sm:mt-7 text-xs ${
+            isLight ? "text-zinc-600" : "text-[#a1a1aa]"
+          }`}
+        >
+          <span>✓ Personalised walkthrough</span>
+          <span>✓ AI &amp; Google visibility review</span>
+          <span>✓ Direct founder support</span>
         </div>
       </div>
     </section>
