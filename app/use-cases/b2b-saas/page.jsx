@@ -1,2 +1,1 @@
-export { default } from "../../marketing-automation/saas/page";
-
+export { default } from "../saas/page";
