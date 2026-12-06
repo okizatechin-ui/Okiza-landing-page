@@ -2,9 +2,6 @@
 
 import NavBar from "@/components/NavBar";
 import OkizaHeroSection from "@/components/OkizaHeroSection";
-import CinematicWorkflow from "@/components/CinematicWorkflow";
-import PublishStackSection from "@/components/PublishStackSection";
-import ImpactMetrics from "@/components/ImpactMetrics";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ProductShowcaseSection from "@/components/ProductShowcaseSection";
 import CompetitiveSection from "@/components/CompetitiveSection";
@@ -35,19 +32,10 @@ export default function HomePage() {
       <NavBar />
 
       <main className="relative z-10 flex flex-col w-full">
-        {/* Hero Section: Meet Okiza, the AI CMO */}
+        {/* Hero Section */}
         <OkizaHeroSection />
 
-        {/* Cinematic Autonomous Workflow Animation */}
-        <CinematicWorkflow />
-
-        {/* Step 3: Publish & Stack Flow Architecture */}
-        <PublishStackSection />
-
-        {/* Quantifiable ROI and Signal Metrics */}
-        <ImpactMetrics />
-
-        {/* The 7 Core Studios / Capabilities (Brand, Competitors, SEO, Creative, Influencer, Strategy, Performance) */}
+        {/* Core Capabilities (Brand, Competitors, SEO/AEO, Blogs, Strategy, Audit Reports) */}
         <CapabilitiesSection />
 
         {/* Live Product Dashboard Showcase (app.okiza.ai/overview) */}

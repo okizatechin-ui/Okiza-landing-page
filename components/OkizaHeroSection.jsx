@@ -1,27 +1,48 @@
 "use client";
 
-import { APP_REGISTER_URL } from "@/lib/config";
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { APP_REGISTER_URL } from "@/lib/config";
 import HeroDashboard from "./HeroDashboard";
 import HeroDemoVideo from "./HeroDemoVideo";
 import ConnectEmailForm from "./ConnectEmailForm";
 import { useTheme } from "@/context/ThemeContext";
 
+const ENGINES = ["Gemini", "ChatGPT", "Claude", "Copilot", "Perplexity"];
+const HOLD_MS = 2500;
+const TRANSITION_MS = 220;
+
 export default function OkizaHeroSection() {
   const { theme } = useTheme();
   const isLight = theme === "light";
-  const [website, setWebsite] = useState("");
   const sectionRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: -2000, y: -2000 });
+  const [engineIdx, setEngineIdx] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let fadeTimeout;
+    const interval = setInterval(() => {
+      setVisible(false);
+      fadeTimeout = setTimeout(() => {
+        setEngineIdx((prev) => (prev + 1) % ENGINES.length);
+        setVisible(true);
+      }, TRANSITION_MS);
+    }, HOLD_MS);
+
+    return () => {
+      clearInterval(interval);
+      if (fadeTimeout) clearTimeout(fadeTimeout);
+    };
+  }, []);
 
   const handleMouseMove = (e) => {
     if (!sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setMousePos({ x, y });
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
   return (
@@ -50,8 +71,8 @@ export default function OkizaHeroSection() {
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_35%,#000000_98%)]" />
 
           {/* Decorative side glow bars */}
-          <div className="absolute left-0 top-10 bottom-20 w-[3px] bg-gradient-to-b from-transparent via-[#3a3530] to-transparent opacity-50 z-10"></div>
-          <div className="absolute right-0 top-10 bottom-20 w-[3px] bg-gradient-to-b from-transparent via-[#3a3530] to-transparent opacity-50 z-10"></div>
+          <div className="absolute left-0 top-10 bottom-20 w-[3px] bg-gradient-to-b from-transparent via-[#3a3530] to-transparent opacity-50 z-10" />
+          <div className="absolute right-0 top-10 bottom-20 w-[3px] bg-gradient-to-b from-transparent via-[#3a3530] to-transparent opacity-50 z-10" />
         </>
       )}
 
@@ -64,199 +85,70 @@ export default function OkizaHeroSection() {
           buttonLabel="Connect"
         />
 
-        {/* Big Bold Headline */}
+        {/* Rotating-Engine Headline */}
         <h1
-          className={`text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold tracking-[-0.03em] leading-[1.05] mb-6 max-w-3xl ${isLight ? "text-[#000000]" : "text-white"
-            }`}
+          className={`text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.08] mb-6 max-w-4xl ${
+            isLight ? "text-[#000000]" : "text-white"
+          }`}
         >
-          Meet Okiza,
-          <br />
-          the AI CMO.
+          <span className="sr-only">
+            Okiza, the AI platform that helps you get cited in Gemini, ChatGPT, Claude, Copilot, and Perplexity
+          </span>
+          <span aria-hidden="true">
+            Okiza, the AI platform that helps you get cited in{" "}
+            <span className="block sm:inline-block min-w-[9.8ch] text-center align-baseline mt-1.5 sm:mt-0">
+              <span
+                className={`inline-block border-b-2 pb-0.5 transition-all duration-200 ${
+                  isLight ? "border-zinc-900 text-zinc-950" : "border-white/80 text-white"
+                } ${visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"}`}
+              >
+                {ENGINES[engineIdx]}
+              </span>
+            </span>
+          </span>
         </h1>
 
-        {/* Subtitle */}
+        {/* Supporting Copy */}
         <p
-          className={`text-base sm:text-lg leading-relaxed max-w-lg mb-10 ${isLight ? "text-[#6b7280]" : "text-[#a1a1aa]"
-            }`}
+          className={`text-base sm:text-lg leading-relaxed max-w-2xl mb-9 ${
+            isLight ? "text-[#6b7280]" : "text-[#a1a1aa]"
+          }`}
         >
-          The only AI CMO you need for growth and marketing.
+          Track the questions buyers ask AI, see which brands and sources appear in the answers,
+          and review your website&apos;s SEO and AEO findings.
         </p>
 
-        {/* Input + CTA Button */}
-        <div className="w-full max-w-lg mx-auto mb-3">
-          <div
-            className={`flex items-center rounded-2xl p-1.5 pl-4 transition-all border ${isLight
-              ? "border-[#e5e7eb] bg-[#ffffff] shadow-[0_4px_20px_rgba(0,0,0,0.05)] focus-within:border-[#9ca3af]"
-              : "border-[#27272a] bg-[#141414] shadow-[0_10px_30px_rgba(0,0,0,0.8)] focus-within:border-[#52525b]"
-              }`}
-          >
-            <input
-              type="text"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  window.location.assign(APP_REGISTER_URL);
-                }
-              }}
-              placeholder="yourcompany.com"
-              className={`flex-1 bg-transparent text-sm py-2.5 min-w-0 focus:outline-none ${isLight
-                ? "text-[#111827] placeholder-[#9ca3af]"
-                : "text-white placeholder-[#71717a]"
-                }`}
-            />
-            <a
-              href={APP_REGISTER_URL}
-              className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all shrink-0 flex items-center gap-1.5 shadow-sm ${isLight
+        {/* Primary & Secondary CTAs */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <a
+            href={APP_REGISTER_URL}
+            className={`px-6 py-3 rounded-xl font-semibold text-sm transition-all inline-flex items-center gap-2 shadow-sm ${
+              isLight
                 ? "bg-[#18181b] text-[#ffffff] hover:bg-black"
                 : "bg-white text-black hover:bg-[#e4e4e7]"
-                }`}
-            >
-              <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+            }`}
+          >
+            <span>Get started</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="#showcase"
+            className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-all inline-flex items-center gap-2 ${
+              isLight
+                ? "border-zinc-300 text-zinc-900 hover:bg-zinc-100"
+                : "border-[#27272a] bg-[#141414] text-white hover:border-[#52525b]"
+            }`}
+          >
+            <span>View a sample report</span>
+          </a>
         </div>
-
-        {/* Helper text */}
-        <p className={`text-xs mb-10 ${isLight ? "text-[#9ca3af]" : "text-[#71717a]"}`}>
-          Built for founders &amp; growth teams
-        </p>
 
         {/* Product Demo Video Preview & Modal */}
         <HeroDemoVideo />
-
-        {/* Agent showcase bar */}
-        <div className="flex flex-col items-center gap-5">
-          <p
-            className={`text-[11px] font-mono tracking-[0.2em] uppercase font-semibold ${isLight ? "text-[#9ca3af]" : "text-[#71717a]"
-              }`}
-          >
-            CMO has 18+ marketing agents running 24/7
-          </p>
-
-          <div className="flex items-center flex-wrap justify-center gap-2">
-            {[
-              {
-                name: "Influencer",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-blue-400">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                ),
-              },
-              {
-                name: "Reddit",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-orange-500">
-                    <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 0-.463.33.33 0 0 0-.462 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.216-.094z" />
-                  </svg>
-                ),
-              },
-              {
-                name: "SEO",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-green-500">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.35-4.35"></path>
-                  </svg>
-                ),
-              },
-              {
-                name: "Writer",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-teal-400">
-                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
-                  </svg>
-                ),
-              },
-              {
-                name: "GEO",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-emerald-400">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                    <path d="M2 12h20"></path>
-                  </svg>
-                ),
-              },
-              {
-                name: "Coding",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-yellow-400">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                ),
-              },
-              {
-                name: "UGC",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-pink-400">
-                    <path d="m22 8-6 4 6 4V8Z"></path>
-                    <rect x="2" y="6" width="14" height="12" rx="2" ry="2"></rect>
-                  </svg>
-                ),
-              },
-              {
-                name: "X",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="currentColor" className={`w-3.5 h-3.5 ${isLight ? "text-zinc-950" : "text-white"}`}>
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                ),
-              },
-              {
-                name: "LinkedIn",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#0a66c2]">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.3a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28" />
-                  </svg>
-                ),
-              },
-            ].map((agent) => (
-              <Link
-                key={agent.name}
-                href={
-                  agent.name === "Influencer"
-                    ? "/agents/influencer"
-                    : agent.name === "Reddit"
-                      ? "/agents/reddit"
-                      : agent.name === "SEO"
-                        ? "/agents/seo"
-                        : agent.name === "Writer"
-                          ? "/agents/writer"
-                          : agent.name === "GEO"
-                            ? "/agents/geo"
-                            : agent.name === "Coding"
-                              ? "/agents/coding"
-                              : agent.name === "UGC"
-                                ? "/agents/ugc-videos"
-                                : agent.name === "X"
-                                  ? "/agents/x-twitter"
-                                  : agent.name === "LinkedIn"
-                                    ? "/agents/linkedin"
-                                    : "#"
-                }
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-medium transition-all ${isLight
-                  ? "border-[#e5e7eb] bg-[#ffffff] text-[#374151] hover:bg-[#f9fafb] hover:border-[#d1d5db] shadow-sm"
-                  : "border-[#27272a] bg-[#141414] text-[#e4e4e7] hover:border-[#52525b] hover:bg-[#1c1c1c]"
-                  }`}
-              >
-                {agent.icon}
-                <span>{agent.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
       </div>
 
-      {/* Interactive Hero Dashboard with sidebar: Overview, AI/Visibility, SEO&GEO, Keywords, Competition */}
+      {/* Original Hero Dashboard Preview */}
       <HeroDashboard />
     </section>
   );
 }
-

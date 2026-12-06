@@ -385,7 +385,7 @@ export default function HeroDashboard() {
                       <span className="text-[10px] font-mono text-blue-600 font-semibold">24/7 Run</span>
                     </div>
                     <span className={`text-[10px] mt-1 block ${isLight ? "text-zinc-400" : "text-[#71717a]"}`}>
-                      SEO, GEO, Reddit, X, UGC
+                      SEO, AEO, GEO & Citations
                     </span>
                   </div>
                 </div>
@@ -579,7 +579,7 @@ export default function HeroDashboard() {
                         score: "98%",
                       },
                       {
-                        query: "How to automate Reddit and organic SEO marketing without agencies",
+                        query: "Which SEO and AI visibility tools track brand citations?",
                         status: "Primary Source Attribution",
                         engines: "Claude, Perplexity",
                         score: "94%",

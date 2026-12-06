@@ -2,7 +2,7 @@
 
 import { useState, Fragment } from "react";
 import Link from "next/link";
-import { APP_REGISTER_URL } from "@/lib/config";
+import { APP_REGISTER_URL, CALENDLY_URL } from "@/lib/config";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import {
@@ -24,101 +24,89 @@ export default function PricingPage() {
   const plans = [
     {
       id: "intern",
-      name: "Intern Plan",
-      subtitle: "AI Marketing Intern",
+      name: "Intern",
+      subtitle: "Self-serve monitoring",
       badge: "Entry-level",
       price: "$79",
       period: "per month, billed monthly",
-      desc: "An AI agent that handles the foundational SEO, GEO, and AEO work for your business.",
+      desc: "For teams that want to monitor visibility and act on their own reports.",
       highlight: false,
-      ctaText: "Get Started with Intern Plan",
+      ctaText: "Get started",
       ctaHref: APP_REGISTER_URL,
       features: [
-        "Track 10 prompts and target pages",
-        "Track 200 keywords",
-        "Monitor 10 competitors cited in real time",
-        "Track citations and brand mentions across all agents",
-        "Weekly audit reports",
-        "SEO, AEO and GEO scorecard (all runs once per day)",
-        "Weekly trends dashboard",
-        "Email support",
+        "50 prompts and target pages",
+        "200 keywords",
+        "10 monitored competitors",
+        "Brand mentions and citations",
+        "SEO, AEO, and GEO scorecard",
+        "Daily runs",
+        "One audit report per week",
       ],
     },
     {
       id: "manager",
-      name: "Manager Plan",
-      subtitle: "AI Marketing Manager",
-      badge: "MOST POPULAR • MID-TIER",
+      name: "Manager",
+      subtitle: "Guided visibility & content",
+      badge: "MOST POPULAR",
       price: "$179",
       period: "per month, billed monthly",
-      desc: "Everything in Intern, plus content creation, technical SEO fixes, and a dedicated manager.",
+      desc: "For teams that also want personalized content, technical SEO support, and a dedicated manager.",
       highlight: true,
-      ctaText: "Get Started with Manager Plan",
+      ctaText: "Get started",
       ctaHref: APP_REGISTER_URL,
       features: [
-        "Track 20 prompts and target pages",
-        "Track 500 keywords",
-        "Monitor 20 competitors cited in real time",
-        "Track citations and brand mentions across all agents",
-        "Create & publish 15 personalised blogs",
-        "Automated Technical SEO fixes agent",
-        "SEO, AEO and GEO scorecard (all runs once per day)",
-        "Weekly audit reports twice a week",
-        "Weekly trends dashboard",
-        "Dedicated Marketing Manager",
-        "Email support",
+        "20 prompts and target pages",
+        "500 keywords",
+        "20 monitored competitors",
+        "Brand mentions and citation insights",
+        "SEO, AEO, and GEO scorecard",
+        "15 personalized blogs",
+        "Technical SEO fixes agent",
+        "Two audit reports per week",
+        "Dedicated manager",
       ],
-    },
-    {
-      id: "cmo",
-      name: "CMO Plan",
-      subtitle: "AI Chief Marketing Officer",
-      badge: "EXECUTIVE TIER",
-      comingSoon: true,
-      highlight: false,
     },
   ];
 
   const comparisonFeatures = [
     {
-      category: "Foundations: SEO, GEO & AEO",
+      category: "Foundations: SEO, AEO & GEO",
       items: [
-        { name: "Prompts & Target Pages Tracked", intern: "10", manager: "20", cmo: false },
-        { name: "Keyword Tracking & Performance", intern: "200 keywords", manager: "500 keywords", cmo: false },
-        { name: "Competitor Citation Monitoring", intern: "10 competitors", manager: "20 competitors", cmo: false },
-        { name: "Brand Mention & Citation Insights", intern: true, manager: true, cmo: false },
-        { name: "Weekly Audit Reports", intern: "Once a week", manager: "Twice a week", cmo: false },
-        { name: "SEO, AEO & GEO Scorecard", intern: "Once per day", manager: true, cmo: false },
-        { name: "Weekly Trends Dashboard", intern: true, manager: true, cmo: false },
-        { name: "Email Support", intern: true, manager: true, cmo: false },
+        { name: "Prompts & Target Pages", intern: "50", manager: "20" },
+        { name: "Tracked Keywords", intern: "200", manager: "500" },
+        { name: "Monitored Competitors", intern: "10", manager: "20" },
+        { name: "Brand Mentions & Citations", intern: true, manager: true },
+        { name: "SEO, AEO & GEO Scorecard", intern: true, manager: true },
+        { name: "Tracking Run Frequency", intern: "Daily runs", manager: "Daily runs" },
+        { name: "Audit Report Delivery", intern: "1 per week", manager: "2 per week" },
       ],
     },
     {
-      category: "Content, Technical SEO & Dedicated Support",
+      category: "Content, Technical SEO & Support",
       items: [
-        { name: "Personalised Blogs", intern: false, manager: "15 blogs", cmo: false },
-        { name: "Technical SEO Fixes Agent", intern: false, manager: true, cmo: false },
-        { name: "Dedicated Manager", intern: false, manager: true, cmo: false },
+        { name: "Personalized Blogs", intern: false, manager: "15 personalized blogs" },
+        { name: "Technical SEO Fixes Agent", intern: false, manager: true },
+        { name: "Dedicated Manager", intern: false, manager: true },
       ],
     },
   ];
 
   const faqs = [
     {
-      q: "What is the difference between the Intern, Manager, and CMO plans?",
-      a: "The Intern Plan provides foundational organic growth (technical SEO, GEO, AEO, and automated GitHub PR fixes). The Manager Plan adds external visibility beyond your site — blog creation, Reddit, Quora, Medium, and backlinking. The CMO Plan is our premier tier that acts as a full executive, handling quarterly marketing strategies, social media campaigns, video generation, and autonomous creative execution.",
+      q: "What is the difference between Intern and Manager?",
+      a: "Intern ($79/mo) gives you 50 prompts and target pages, 200 keywords, 10 monitored competitors, daily runs, and one audit report per week. Manager ($179/mo) includes 20 prompts and target pages, 500 keywords, 20 monitored competitors, 15 personalized blogs, the Technical SEO fixes agent, two audit reports per week, and a dedicated manager.",
     },
     {
-      q: "How does the GitHub integration work in the Intern Plan?",
-      a: "Okiza connects securely to your GitHub repository to create isolated branches and submit clean, documented Pull Requests (PRs) with schema markups, robots.txt updates, and technical SEO optimizations without touching production directly.",
+      q: "Are Google Analytics or Google Search Console connections required?",
+      a: "No. Okiza runs website crawls, SEO and AEO checks, prompt tracking, and competitor analysis without requiring Google Analytics or Google Search Console access.",
     },
     {
-      q: "How does the 7-day free trial work?",
-      a: "All plans include a full 7-day free trial. You can connect your domain, run complete audits, and receive ready-to-ship fixes immediately. You can cancel at any time with zero penalty.",
+      q: "How do brand mentions differ from citations?",
+      a: "A brand mention means an AI answer named your business or a competitor. A citation is a source URL linked in that answer.",
     },
     {
-      q: "Can I upgrade or downgrade between plans at any time?",
-      a: "Yes. You can switch between Intern, Manager, and CMO tiers at any point from your billing dashboard. Upgrades take effect immediately with prorated billing.",
+      q: "Can I book a walkthrough before choosing a plan?",
+      a: "Yes. Use the Book a walkthrough link to schedule time with our team before subscribing.",
     },
   ];
 
@@ -131,7 +119,7 @@ export default function PricingPage() {
         <div className="flex justify-center mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1c1917] border border-[#383332] shadow-sm">
             <span className="text-[11px] font-mono tracking-widest text-[#a8a29e] uppercase font-bold">
-              OKIZA AI CMO
+              OKIZA PLANS
             </span>
             <span className="text-[#57534e]">•</span>
             <span className="inline-flex items-center gap-1.5 text-xs text-white font-medium">
@@ -144,16 +132,16 @@ export default function PricingPage() {
         {/* Title & Subheading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Predictable Plans for Every Stage of Growth
+            Choose between Intern and Manager
           </h1>
           <p className="text-base text-[#a1a1aa] leading-relaxed">
-            From foundational SEO, GEO & AEO execution to a full autonomous Chief
-            Marketing Officer that plans, creates, and executes your marketing.
+            Self-serve SEO, AEO, and AI visibility tracking on Intern, or add personalized blogs,
+            technical SEO support, and a dedicated manager on Manager.
           </p>
         </div>
 
-        {/* Pricing Cards Grid (3 Plans: Intern, Manager, CMO) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-24 max-w-6xl mx-auto">
+        {/* Pricing Cards Grid (2 Plans: Intern, Manager) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-24 max-w-4xl mx-auto">
           {plans.map((plan) => (
             <div
               key={plan.id}
@@ -271,7 +259,15 @@ export default function PricingPage() {
               Full Plan Feature Comparison
             </h2>
             <p className="text-sm text-[#a1a1aa]">
-              Compare capabilities across the Intern, Manager, and CMO tiers.
+              Compare capabilities across Intern and Manager.{" "}
+              <a
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 text-white"
+              >
+                Book a walkthrough
+              </a>
             </p>
           </div>
 
@@ -280,20 +276,14 @@ export default function PricingPage() {
               <table className="w-full text-left border-collapse text-xs md:text-sm table-fixed">
                 <thead>
                   <tr className="border-b border-[#262626] bg-[#141414]">
-                    <th className="p-4 md:p-5 font-semibold text-white w-[40%]">
-                      Features & Capabilities
+                    <th className="p-4 md:p-5 font-semibold text-white w-[50%]">
+                      Features &amp; Capabilities
                     </th>
-                    <th className="p-4 md:p-5 font-semibold text-white text-center w-[20%]">
-                      Intern Plan
+                    <th className="p-4 md:p-5 font-semibold text-white text-center w-[25%]">
+                      Intern ($79/mo)
                     </th>
-                    <th className="p-4 md:p-5 font-semibold text-white text-center w-[20%] bg-white/[0.03]">
-                      Manager Plan
-                    </th>
-                    <th className="p-4 md:p-5 font-semibold text-white text-center w-[20%]">
-                      CMO Plan
-                      <span className="block text-[10px] font-mono text-[#71717a] uppercase tracking-wider mt-0.5">
-                        Coming Soon
-                      </span>
+                    <th className="p-4 md:p-5 font-semibold text-white text-center w-[25%] bg-white/[0.03]">
+                      Manager ($179/mo)
                     </th>
                   </tr>
                 </thead>
@@ -302,7 +292,7 @@ export default function PricingPage() {
                     <Fragment key={catIdx}>
                       <tr className="bg-[#18181b]/70 border-y border-[#262626]">
                         <td
-                          colSpan={4}
+                          colSpan={3}
                           className="px-4 md:px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                         >
                           {cat.category}
@@ -344,23 +334,6 @@ export default function PricingPage() {
                             ) : (
                               <span className="text-xs text-white font-mono font-medium">
                                 {item.manager}
-                              </span>
-                            )}
-                          </td>
-                          <td className="p-4 md:p-5 text-center">
-                            {typeof item.cmo === "boolean" ? (
-                              item.cmo ? (
-                                <div className="flex justify-center">
-                                  <div className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                                    <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[2.5]" />
-                                  </div>
-                                </div>
-                              ) : (
-                                <span className="text-[#3f3f46] text-base select-none">—</span>
-                              )
-                            ) : (
-                              <span className="text-xs text-white font-mono font-medium">
-                                {item.cmo}
                               </span>
                             )}
                           </td>

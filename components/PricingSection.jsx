@@ -1,7 +1,7 @@
 "use client";
 
-import { APP_REGISTER_URL } from "@/lib/config";
-import { Check, Sparkles, ArrowRight } from "lucide-react";
+import { APP_REGISTER_URL, CALENDLY_URL } from "@/lib/config";
+import { Check, Sparkles, ArrowRight, Calendar } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function PricingSection() {
@@ -11,56 +11,45 @@ export default function PricingSection() {
   const plans = [
     {
       id: "intern",
-      name: "Intern Plan",
-      subtitle: "AI Marketing Intern",
+      name: "Intern",
+      subtitle: "Self-serve monitoring",
       badge: "Entry-level",
       price: 79,
-      desc: "An AI agent that handles foundational SEO, GEO, and AEO work for your business.",
+      desc: "For teams that want to monitor visibility and act on their own reports.",
       features: [
-        "Track 10 prompts and target pages",
-        "Track 200 keywords",
-        "Monitor 10 competitors cited in real time",
-        "Track citations and brand mentions across all agents",
-        "Weekly audit reports",
-        "SEO, AEO and GEO scorecard (all runs once per day)",
-        "Weekly trends dashboard",
-        "Email support",
+        "50 prompts and target pages",
+        "200 keywords",
+        "10 monitored competitors",
+        "Brand mentions and citations",
+        "SEO, AEO, and GEO scorecard",
+        "Daily runs",
+        "One audit report per week",
       ],
       isPopular: false,
-      ctaText: "Get Started with Intern Plan",
+      ctaText: "Get started",
       ctaHref: APP_REGISTER_URL,
     },
     {
       id: "manager",
-      name: "Manager Plan",
-      subtitle: "AI Marketing Manager",
-      badge: "Most Popular • Mid-tier",
+      name: "Manager",
+      subtitle: "Guided visibility & content",
+      badge: "Most Popular",
       price: 179,
-      desc: "Everything in Intern, plus content creation, technical SEO fixes, and a dedicated manager.",
+      desc: "For teams that also want personalized content, technical SEO support, and a dedicated manager.",
       features: [
-        "Track 20 prompts and target pages",
-        "Track 500 keywords",
-        "Monitor 20 competitors cited in real time",
-        "Track citations and brand mentions across all agents",
-        "Create & publish 15 personalised blogs",
-        "Automated Technical SEO fixes agent",
-        "SEO, AEO and GEO scorecard (all runs once per day)",
-        "Weekly audit reports twice a week",
-        "Weekly trends dashboard",
-        "Dedicated Marketing Manager",
-        "Email support",
+        "20 prompts and target pages",
+        "500 keywords",
+        "20 monitored competitors",
+        "Brand mentions and citation insights",
+        "SEO, AEO, and GEO scorecard",
+        "15 personalized blogs",
+        "Technical SEO fixes agent",
+        "Two audit reports per week",
+        "Dedicated manager",
       ],
       isPopular: true,
-      ctaText: "Get Started with Manager Plan",
+      ctaText: "Get started",
       ctaHref: APP_REGISTER_URL,
-    },
-    {
-      id: "cmo",
-      name: "CMO Plan",
-      subtitle: "AI Chief Marketing Officer",
-      badge: "Executive Tier",
-      comingSoon: true,
-      isPopular: false,
     },
   ];
 
@@ -80,7 +69,7 @@ export default function PricingSection() {
                 isLight ? "text-zinc-600" : "text-[#a8a29e]"
               }`}
             >
-              OKIZA AI CMO
+              OKIZA PLANS
             </span>
             <span className={isLight ? "text-zinc-400" : "text-[#57534e]"}>•</span>
             <span className={`text-xs font-semibold ${isLight ? "text-zinc-900" : "text-white"}`}>
@@ -100,12 +89,12 @@ export default function PricingSection() {
               isLight ? "text-zinc-600" : "text-[#a1a1aa]"
             }`}
           >
-            Choose the AI tier that fits your growth ambitions — from foundational SEO & GEO execution to a full autonomous Chief Marketing Officer.
+            Choose between Intern for self-serve visibility tracking or Manager for personalized blogs, technical SEO support, and a dedicated manager.
           </p>
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {plans.map((p) => (
             <div
               key={p.id}
@@ -249,6 +238,20 @@ export default function PricingSection() {
               )}
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 transition-colors ${
+              isLight ? "text-zinc-700 hover:text-black" : "text-[#d4d4d8] hover:text-white"
+            }`}
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Book a walkthrough</span>
+          </a>
         </div>
       </div>
     </section>

@@ -11,24 +11,28 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      q: "How does Okiza track AI answer engine visibility?",
-      a: "Okiza runs continuous automated synthetic queries across major generative AI platforms including ChatGPT, Gemini, Perplexity, and Claude. We measure mention frequencies, brand citation authority, competitive sentiment, and prompt placement to score your brand's AI search visibility.",
+      q: "What is a tracked prompt?",
+      a: "A tracked prompt is a buyer question you want to monitor across supported AI engines to see whether your brand or a competitor appears and which sources are cited.",
     },
     {
-      q: "Can Okiza integrate with our existing CRM and analytics tools?",
-      a: "Yes. Okiza provides native bidirectional connectors for Google Analytics 4, Google Search Console, HubSpot, Shopify, Meta Ads, and Stripe. You can also leverage our comprehensive REST API and webhooks on Growth and Scale plans.",
+      q: "How are target pages counted?",
+      a: "Each URL you designate for keyword, SEO, and Answer Engine Optimization (AEO) tracking counts toward your plan allowance (50 prompts and target pages on Intern, 20 prompts and target pages on Manager).",
     },
     {
-      q: "How does the Creative Studio ensure content doesn't sound like generic AI?",
-      a: "Unlike standard prompt wrappers, Okiza builds a persistent Brand Intelligence Graph from your actual customer reviews, high-performing sales transcripts, brand guidelines, and tone-of-voice rules. Every output is strictly anchored to your established brand syntax.",
+      q: "How do brand mentions differ from citations?",
+      a: "A brand mention means the AI answer named your business or a competitor. A citation is a source URL linked in that answer. An engine can name a brand while citing an independent guide—or mention a brand with no source cited.",
     },
     {
-      q: "How long before we see measurable growth results?",
-      a: "Most customers discover immediate quick-win opportunities (such as low-competition competitor query gaps) within their first 24 hours. Measurable organic traffic and AI search visibility improvements typically materialize within 30 to 60 days of executing recommended playbooks.",
+      q: "When do checks run, and when do audit reports arrive?",
+      a: "Tracking checks run daily across your prompts, keywords, and monitored competitors. Compiled audit reports are delivered once per week on Intern and twice per week on Manager.",
     },
     {
-      q: "Is there a long-term contract or cancellation penalty?",
-      a: "No. You can switch between monthly and annual plans anytime or cancel directly from your settings dashboard with zero lock-in or cancellation fees.",
+      q: "What does the Manager plan deliver?",
+      a: "Manager includes 20 prompts and target pages, 500 keywords, 20 monitored competitors, brand mentions and citation insights, the SEO/AEO/GEO scorecard, 15 personalized blogs, the Technical SEO fixes agent, two audit reports per week, and a dedicated manager.",
+    },
+    {
+      q: "Are Google Analytics or Google Search Console connections required?",
+      a: "No. Okiza runs website crawls, SEO and AEO checks, prompt tracking, and competitor analysis without requiring Google Analytics or Google Search Console access.",
     },
   ];
 
@@ -51,7 +55,7 @@ export default function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className={`text-sm max-w-md ${isLight ? "text-zinc-600" : "text-[#a1a1aa]"}`}>
-            Everything you need to know about the Okiza platform and our AI growth operating system.
+            Clear answers on prompts, target pages, citations, report cadence, and plans.
           </p>
         </div>
 

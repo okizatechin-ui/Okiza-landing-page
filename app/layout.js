@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Okiza — The AI Growth Operating System",
+  title: "Okiza — the AI platform that helps you get cited in AI answers.",
   description:
-    "From competitor intelligence to market opportunities, building strategies and creating campaigns — Okiza brings your entire growth workflow into one intelligent platform.",
+    "Track the questions buyers ask AI, see which brands and sources appear in the answers, and review your website's SEO and AEO findings.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
