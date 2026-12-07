@@ -17,7 +17,7 @@ export default function PricingSection() {
       price: 79,
       desc: "For teams that want to monitor visibility and act on their own reports.",
       features: [
-        "50 prompts and target pages",
+        "10 prompts and target pages",
         "200 keywords",
         "10 monitored competitors",
         "Brand mentions and citations",

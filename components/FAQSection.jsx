@@ -16,7 +16,7 @@ export default function FAQSection() {
     },
     {
       q: "How are target pages counted?",
-      a: "Each URL you designate for keyword, SEO, and Answer Engine Optimization (AEO) tracking counts toward your plan allowance (50 prompts and target pages on Intern, 20 prompts and target pages on Manager).",
+      a: "Each URL you designate for keyword, SEO, and Answer Engine Optimization (AEO) tracking counts toward your plan allowance (10 prompts and target pages on Intern, 20 prompts and target pages on Manager).",
     },
     {
       q: "How do brand mentions differ from citations?",

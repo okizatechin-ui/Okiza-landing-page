@@ -34,7 +34,7 @@ export default function PricingPage() {
       ctaText: "Get started",
       ctaHref: APP_REGISTER_URL,
       features: [
-        "50 prompts and target pages",
+        "10 prompts and target pages",
         "200 keywords",
         "10 monitored competitors",
         "Brand mentions and citations",
@@ -94,7 +94,7 @@ export default function PricingPage() {
   const faqs = [
     {
       q: "What is the difference between Intern and Manager?",
-      a: "Intern ($79/mo) gives you 50 prompts and target pages, 200 keywords, 10 monitored competitors, daily runs, and one audit report per week. Manager ($179/mo) includes 20 prompts and target pages, 500 keywords, 20 monitored competitors, 15 personalized blogs, the Technical SEO fixes agent, two audit reports per week, and a dedicated manager.",
+      a: "Intern ($79/mo) gives you 10 prompts and target pages, 200 keywords, 10 monitored competitors, daily runs, and one audit report per week. Manager ($179/mo) includes 20 prompts and target pages, 500 keywords, 20 monitored competitors, 15 personalized blogs, the Technical SEO fixes agent, two audit reports per week, and a dedicated manager.",
     },
     {
       q: "Are Google Analytics or Google Search Console connections required?",
